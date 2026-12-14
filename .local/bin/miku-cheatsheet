@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Searchable list of shortcuts, in the current theme colors.
+theme="$HOME/.config/rofi/list.rasi"
+rofi -dmenu -i -p 'Shortcuts' -theme "$theme" >/dev/null <<'LIST'
+Windows (tap)          Side panel
+Alt + Enter            Terminal
+Windows + E            Files
+Windows + B            Browser
+Windows + R            Run a command
+Windows + Space        Search apps
+Windows + Q            Close window
+Windows + H            Minimize window
+Windows + Shift + H    Bring back window
+Windows + F            Fullscreen
+Windows + Tab          Switch windows
+Windows + M            Show desktop
+Windows + Shift + M    Music widget on/off
+Windows + 1 to 0       Go to workspace
+Windows + Shift + 1-0  Move window to workspace
+Windows + A            Translate, AI and anime
+Windows + N            Notifications
+Windows + I            Settings
+Windows + Shift + W    Wallpaper picker
+Windows + Shift + S    Screenshot an area
+Windows + L            Lock screen
+Windows + Esc          Power menu
+Windows + F1           This list
+LIST
+exit 0

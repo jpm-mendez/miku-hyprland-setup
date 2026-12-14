@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+pkill -f "[q]uickshell.*miku/kuru" && exit 0
+exec /usr/bin/quickshell -n -p "$HOME/.config/quickshell/miku/kuru" --no-color

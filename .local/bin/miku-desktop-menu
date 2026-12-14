@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${1:-}" != "--force" ]]; then
+  cursor="$(hyprctl cursorpos -j)"
+  cursor_x="$(jq -r '.x' <<< "$cursor")"
+  cursor_y="$(jq -r '.y' <<< "$cursor")"
+
+  # Keep Waybar and application context menus untouched.
+  (( cursor_y < 46 )) && exit 0
+  visible="$(hyprctl monitors -j | jq '[.[].activeWorkspace.id]')"
+  if hyprctl clients -j | jq -e --argjson x "$cursor_x" --argjson y "$cursor_y" --argjson visible "$visible" '
+    any(.[];
+      .mapped == true and .hidden == false and
+      (.workspace.id as $id | $visible | index($id)) != null and
+      $x >= .at[0] and $x < (.at[0] + .size[0]) and
+      $y >= .at[1] and $y < (.at[1] + .size[1])
+    )
+  ' >/dev/null; then
+    exit 0
+  fi
+fi
+
+choice="$({
+  printf '%s\n' \
+    'Control Center' \
+    'Miku Settings' \
+    'Shortcut Help' \
+    'System Settings' \
+    'Display Settings' \
+    'Network' \
+    'Bluetooth' \
+    'Sound Settings' \
+    'Audio Devices' \
+    'Mouse Settings' \
+    'Appearance' \
+    'Workspace Overview' \
+    'Quick Settings' \
+    'Updates' \
+    'Night Light' \
+    'Backup Now' \
+    'Profiles' \
+    'Wallpapers' \
+    'Restore Wallpaper' \
+    'Files' \
+    'Terminal' \
+    'Lock PC' \
+    'Power / Session'
+} | rofi -dmenu -i -p 'Desktop' -theme ~/.config/rofi/list.rasi)" || exit 0
+
+launch() {
+  uwsm app -- "$@" >/dev/null 2>&1 &
+}
+
+case "$choice" in
+  'Control Center') ~/.local/bin/miku-end4-notifications toggle ;;
+  'Miku Settings') ~/.local/bin/miku-caelestia-settings ;;
+  'Shortcut Help') ~/.local/bin/miku-end4-surface cheatsheet ;;
+  'System Settings') launch systemsettings ;;
+  'Display Settings') launch systemsettings kcm_kscreen ;;
+  'Network') ~/.local/bin/miku-network-menu ;;
+  'Bluetooth') ~/.local/bin/miku-bluetooth-menu ;;
+  'Sound Settings') launch systemsettings kcm_pulseaudio ;;
+  'Audio Devices') ~/.local/bin/miku-caelestia-audio ;;
+  'Mouse Settings') launch systemsettings kcm_mouse ;;
+  'Appearance') launch nwg-look ;;
+  'Workspace Overview') ~/.local/bin/miku-end4-overview ;;
+  'Quick Settings') ~/.local/bin/miku-quick-settings ;;
+  'Updates') ~/.local/bin/miku-updates ;;
+  'Night Light') ~/.local/bin/miku-night-light toggle && ~/.local/bin/miku-menu-sound ;;
+  'Backup Now') ~/.local/bin/miku-confirm 'Sync Miku files and create a local checkpoint?' 'Create local checkpoint' && ~/.local/bin/miku-backup ;;
+  'Profiles') ~/.local/bin/miku-profile-menu ;;
+  'Wallpapers') ~/.local/bin/miku-wallpaper-menu ;;
+  'Restore Wallpaper') ~/.local/bin/miku-wallpaper simple ;;
+  'Files') launch xdg-open "$HOME" ;;
+  'Terminal') ~/.local/bin/miku-terminal ;;
+  'Lock PC') launch hyprlock ;;
+  'Power / Session') ~/.local/bin/miku-caelestia-session ;;
+esac

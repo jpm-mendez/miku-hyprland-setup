@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${1:-}" == --check ]]; then
+  printf '%s\n' 'actions=lock,log-out,restart,shut-down confirmations=cancel-first owner=hyprlock,hyprctl,systemd'
+  exit 0
+fi
+
+icons="$HOME/.config/miku/menus/icons"
+menu="$(mktemp)"
+trap 'rm -f -- "$menu"' EXIT
+printf 'Lock\0icon\x1f%s/lock.svg\n' "$icons" > "$menu"
+printf 'Log out\0icon\x1f%s/logout.svg\n' "$icons" >> "$menu"
+printf 'Restart\0icon\x1f%s/restart.svg\n' "$icons" >> "$menu"
+printf 'Shut down\0icon\x1f%s/power.svg\n' "$icons" >> "$menu"
+choice="$(rofi -dmenu -i -show-icons -p 'Power and session' -no-custom -no-sort \
+  -selected-row 0 -u '1,2,3' -theme "$HOME/.config/rofi/session.rasi" < "$menu")" || exit 0
+
+case "$choice" in
+  'Lock')
+    "$HOME/.local/bin/miku-menu-sound"
+    exec hyprlock
+    ;;
+  'Log out')
+    "$HOME/.local/bin/miku-confirm" 'Log out of Miku?' 'Log out' || exit 0
+    "$HOME/.local/bin/miku-menu-sound"
+    hyprctl dispatch 'hl.dsp.exit()'
+    ;;
+  'Restart')
+    "$HOME/.local/bin/miku-confirm" 'Restart this computer?' 'Restart' || exit 0
+    "$HOME/.local/bin/miku-menu-sound"
+    systemctl reboot
+    ;;
+  'Shut down')
+    "$HOME/.local/bin/miku-confirm" 'Shut down this computer?' 'Shut down' || exit 0
+    "$HOME/.local/bin/miku-menu-sound"
+    systemctl poweroff
+    ;;
+esac

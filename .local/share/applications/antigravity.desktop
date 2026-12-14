@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Antigravity
+Comment=Antigravity AI IDE
+Exec=/home/paupau/Downloads/Antigravity/Antigravity-x64/antigravity %F
+Icon=/home/paupau/Downloads/Antigravity/Antigravity-x64/resources/app.asar.unpacked/icon.ico
+Terminal=false
+Categories=Development;IDE;
+StartupWMClass=Antigravity

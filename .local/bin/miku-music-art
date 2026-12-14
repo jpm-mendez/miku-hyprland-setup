@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Choose the music card fallback picture."""
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+home = Path.home()
+folder = home / ".config/miku/music"
+state = folder / "art.json"
+sidebar_art = home / ".config/quickshell/miku/sidebar/assets/art/music-art.png"
+TYPES = (".png", ".jpg", ".jpeg", ".webp")
+
+
+def load():
+    try:
+        return json.loads(state.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def save(data):
+    folder.mkdir(parents=True, exist_ok=True)
+    tmp = state.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2))
+    tmp.replace(state)
+
+
+def set_picture(source):
+    source = Path(source).expanduser()
+    if not source.is_file() or source.suffix.lower() not in TYPES:
+        raise SystemExit("Choose a png, jpg or webp picture.")
+    data = load()
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / f"art-{time.time_ns()}{source.suffix.lower()}"
+    shutil.copyfile(source, target)
+    sidebar_art.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, sidebar_art)
+    old = data.get("path")
+    data["path"] = str(target)
+    save(data)
+    if old and Path(old).parent == folder and Path(old) != target:
+        Path(old).unlink(missing_ok=True)
+
+
+def rofi(rows, prompt):
+    theme = home / ".config/rofi/list.rasi"
+    cmd = ["rofi", "-dmenu", "-i", "-show-icons", "-format", "i", "-p", prompt]
+    if theme.is_file():
+        cmd += ["-theme", str(theme)]
+    res = subprocess.run(cmd, input="\n".join(rows), text=True, capture_output=True)
+    ans = res.stdout.strip()
+    return int(ans) if res.returncode == 0 and ans.isdigit() else None
+
+
+def pictures():
+    found = []
+    for name in ("Pictures", "Downloads"):
+        base = home / name
+        for pattern in ("*", "*/*"):
+            found += [p for p in base.glob(pattern) if p.is_file() and p.suffix.lower() in TYPES]
+    return sorted(found, key=lambda p: p.stat().st_mtime, reverse=True)
+
+
+def menu():
+    idx = rofi(["Choose music picture", "Reset to default"], "Music picture")
+    if idx == 0:
+        files = pictures()
+        if not files:
+            subprocess.run(["rofi", "-e", "Put a picture in your Downloads or Pictures folder first."])
+            return
+        pick_idx = rofi([f"{p.name}\0icon\x1f{p}" for p in files], "Pick music picture")
+        if pick_idx is not None:
+            set_picture(files[pick_idx])
+    elif idx == 1:
+        data = load()
+        old = data.get("path")
+        if old and Path(old).parent == folder:
+            Path(old).unlink(missing_ok=True)
+        save({})
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if args in ([], ["menu"]):
+        menu()
+    elif args[0] == "set" and len(args) == 2:
+        set_picture(args[1])

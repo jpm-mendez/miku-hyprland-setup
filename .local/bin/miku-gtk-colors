@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Color GTK4 apps (Files and friends) to match the light / miku / dark mode."""
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+home = Path.home()
+try:
+    p = json.loads((home / '.config/miku/appearance/current.json').read_text())
+except (OSError, ValueError):
+    p = {}
+c = p.get
+mode = c('mode', 'light')
+bg, side = c('surface', '#E6FFFD'), c('surface_alt', '#DDF9F6')
+top, text = c('surface_elevated', '#FFFFFF'), c('text', '#1E3735')
+accent, line = c('accent', '#00BDAD'), c('outline', '#97E8E0')
+on_accent = c('background', '#140E12') if mode == 'dark' else text
+bg_rgb = tuple(int(bg.lstrip("#")[i:i+2], 16) for i in (0, 2, 4)) if re.fullmatch(r"#[0-9a-fA-F]{6}", bg) else (230, 255, 253)
+bg_wash = f"rgba({bg_rgb[0]}, {bg_rgb[1]}, {bg_rgb[2]}, 0.80)" 
+mascot = (home / '.local/share/miku/files-mascot.png').as_uri()
+
+css = '/* made by miku-gtk-colors */\n'
+for name, value in {
+        'window_bg_color': bg, 'window_fg_color': text, 'view_bg_color': bg, 'view_fg_color': text,
+        'headerbar_bg_color': side, 'headerbar_fg_color': text, 'headerbar_backdrop_color': side,
+        'sidebar_bg_color': side, 'sidebar_fg_color': text, 'sidebar_backdrop_color': side,
+        'card_bg_color': top, 'card_fg_color': text, 'popover_bg_color': top, 'popover_fg_color': text,
+        'dialog_bg_color': bg, 'dialog_fg_color': text,
+        'accent_color': accent, 'accent_bg_color': accent, 'accent_fg_color': on_accent}.items():
+    css += f'@define-color {name} {value};\n'
+css += f'''
+headerbar {{ border-bottom: 2px solid {accent}; }}
+.navigation-sidebar row {{ border-radius: 12px; }}
+.navigation-sidebar row:selected {{ background: {accent}; color: {on_accent}; }}
+.nautilus-window .sidebar-pane {{ border-right: 1px solid {line}; }}
+.nautilus-window .content-pane {{
+    background-color: {bg};
+    background-image: linear-gradient({bg_wash}, {bg_wash}), url("{mascot}");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+}}
+.nautilus-window .content-pane toolbarview,
+.nautilus-window .content-pane scrolledwindow,
+.nautilus-window .content-pane gridview,
+.nautilus-window .content-pane columnview,
+.nautilus-window .content-pane .view {{ background-color: transparent; }}
+'''
+target = home / '.config/gtk-4.0/gtk.css'
+target.parent.mkdir(parents=True, exist_ok=True)
+if target.exists() and 'made by miku-gtk-colors' not in target.read_text():
+    shutil.copy2(target, target.with_name('gtk.css.before-miku'))
+if target.is_symlink():
+    target.unlink()
+target.write_text(css)
+# Folder pickers and other dialogs are GTK3. Every rule is limited to dialogs so the
+# top bar, which is GTK3 too, keeps its own style.
+d = 'window.dialog'
+css3 = f'''/* made by miku-gtk-colors */
+{d}, {d} .background, {d} filechooser, {d} box, {d} stack, {d} paned {{ background-color: {bg}; color: {text}; }}
+{d} headerbar, {d} actionbar, {d} .path-bar-box {{ background: {side}; color: {text}; border-color: {line}; box-shadow: none; }}
+{d} headerbar {{ border-bottom: 2px solid {accent}; }}
+{d} headerbar label, {d} label {{ color: {text}; text-shadow: none; }}
+{d} button {{ background: {top}; color: {text}; border: 1px solid {line}; box-shadow: none; text-shadow: none; }}
+{d} button:hover, {d} button:checked {{ background: {side}; }}
+{d} button.suggested-action, {d} button.suggested-action label {{ background: {accent}; color: {on_accent}; }}
+{d} placessidebar, {d} placessidebar list, {d} placessidebar row {{ background-color: {side}; color: {text}; }}
+{d} placessidebar row:selected, {d} placessidebar row:selected label, {d} placessidebar row:selected image {{ background-color: {accent}; color: {on_accent}; }}
+{d} filechooser scrolledwindow {{ background-color: {bg}; }}
+{d} filechooser .view {{ background-color: {bg}; color: {text}; }}
+{d} filechooser .view:selected {{ background-color: {accent}; color: {on_accent}; }}
+{d} filechooser .view header button {{ background: {side}; }}
+{d} entry {{ background: {top}; color: {text}; border-color: {accent}; }}
+'''
+target3 = home / '.config/gtk-3.0/gtk.css'
+target3.parent.mkdir(parents=True, exist_ok=True)
+if target3.exists() and 'made by miku-gtk-colors' not in target3.read_text():
+    shutil.copy2(target3, target3.with_name('gtk.css.before-miku'))
+if target3.is_symlink():
+    target3.unlink()
+target3.write_text(css3)
+if shutil.which('gsettings'):
+    subprocess.run(['gsettings', 'set', 'org.gnome.desktop.interface', 'color-scheme',
+                    'prefer-dark' if mode in ('dark', 'miku') else 'prefer-light'])
+if "--css-only" not in sys.argv:
+    if shutil.which('systemctl'):
+        subprocess.run(['systemctl', '--user', 'try-restart', 'xdg-desktop-portal-gtk.service'])
+    if shutil.which('pkill'):
+        subprocess.run(['pkill', '-x', 'amberol'])
+    if shutil.which('nautilus'):
+        subprocess.run(['nautilus', '-q'], stderr=subprocess.DEVNULL)
+print(f'Files colors set to {mode}.')

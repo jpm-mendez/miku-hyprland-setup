@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Miku icon theme: the normal Papirus icons, recolored to Miku teal and pink."""
+import colorsys
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+home = Path.home()
+theme = home / '.local/share/icons/Miku'
+papirus = Path(os.environ.get('MIKU_PAPIRUS', '/usr/share/icons/Papirus'))
+TEAL, PINK = 174 / 360, 338 / 360
+
+
+def recolor(match):
+    code = match[1]
+    if len(code) == 3:
+        code = ''.join(c * 2 for c in code)
+    r, g, b = (int(code[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    hue, light, sat = colorsys.rgb_to_hls(r, g, b)
+    # Whites, blacks and greys stay as they are so shapes remain readable.
+    if max(r, g, b) - min(r, g, b) < 0.12 or light > 0.93 or light < 0.1:
+        return match[0]
+    target = PINK if hue < 0.045 or hue > 0.8 else TEAL
+    r, g, b = colorsys.hls_to_rgb(target, light, min(max(sat, 0.5), 0.8))
+    return '#%02x%02x%02x' % (round(r * 255), round(g * 255), round(b * 255))
+
+
+if not papirus.is_dir():
+    raise SystemExit('Install papirus-icon-theme first: sudo pacman -S papirus-icon-theme')
+shutil.rmtree(theme, ignore_errors=True)
+apps = theme / '64x64/apps'
+apps.mkdir(parents=True)
+links = []
+for icon in (papirus / '64x64/apps').glob('*.svg'):
+    if icon.is_symlink():
+        links.append(icon)
+        continue
+    svg = icon.read_text(errors='ignore')
+    (apps / icon.name).write_text(re.sub(r'#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b', recolor, svg))
+# Papirus aliases many app names to one drawing; keep those aliases.
+for icon in links:
+    real = icon.resolve().name
+    if (apps / real).exists():
+        (apps / icon.name).symlink_to(real)
+
+sections = ['[64x64/apps]\nSize=64\nMinSize=16\nMaxSize=512\nType=Scalable\nContext=Applications\n']
+directories = ['64x64/apps']
+for size in (22, 24, 32, 48, 64):
+    source = papirus / f'{size}x{size}/places'
+    if not source.is_dir():
+        continue
+    target = theme / f'{size}x{size}/places'
+    target.mkdir(parents=True)
+    for icon in source.glob('*-teal*.svg'):
+        name = icon.name.replace('-teal', '', 1)
+        (target / name).symlink_to(icon.resolve())
+    directories.append(f'{size}x{size}/places')
+    kind = 'Type=Scalable\nMinSize=64\nMaxSize=256' if size == 64 else 'Type=Fixed'
+    sections.append(f'[{size}x{size}/places]\nSize={size}\n{kind}\nContext=Places\n')
+(theme / 'index.theme').write_text(
+    '[Icon Theme]\nName=Miku\nComment=Papirus icons in Miku colors\nInherits=Papirus-Light,Papirus,hicolor\n'
+    f'Directories={",".join(directories)}\n\n' + '\n'.join(sections))
+
+if shutil.which('gsettings'):
+    subprocess.run(['gsettings', 'set', 'org.gnome.desktop.interface', 'icon-theme', 'Miku'])
+rofi = home / '.config/rofi/config.rasi'
+if rofi.is_file():
+    rofi.write_text(re.sub(r'icon-theme: "[^"]*";', 'icon-theme: "Miku";', rofi.read_text()))
+panel = home / '.config/quickshell/miku/sidebar/shell.qml'
+if panel.is_file() and '//@ pragma IconTheme Miku' not in panel.read_text():
+    panel.write_text('//@ pragma IconTheme Miku\n' + panel.read_text())
+print('Miku icons are on.')

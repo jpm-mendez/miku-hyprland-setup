@@ -1,0 +1,34 @@
+@import url("../miku/theme/current/swayosd.css");
+
+window { background: transparent; }
+
+#osd {
+  background: alpha(@miku_surface, 0.97);
+  border: 1px solid @miku_outline;
+  border-radius: 14px;
+  color: @miku_fg;
+  padding: 12px 16px;
+  box-shadow: 0 12px 36px @miku_shadow;
+}
+
+#osd image { color: @miku_accent; }
+
+#osd label {
+  color: @miku_fg;
+  font-family: "Noto Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#osd progressbar trough {
+  background: @miku_surface_pressed;
+  border-radius: 999px;
+  min-height: 8px;
+  min-width: 180px;
+}
+
+#osd progressbar progress {
+  background: @miku_accent;
+  border-radius: 999px;
+  min-height: 8px;
+}

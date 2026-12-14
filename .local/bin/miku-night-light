@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state_root="${XDG_STATE_HOME:-$HOME/.local/state}/miku"
+state_file="$state_root/night-light-manual"
+mode_file="$state_root/night-light-mode"
+sunset="$HOME/.local/opt/miku-pkgs/hyprsunset/usr/bin/hyprsunset"
+mkdir -p "$state_root"
+
+current_mode() {
+  if [[ -f "$mode_file" ]]; then
+    cat "$mode_file"
+  elif [[ -f "$state_file" ]]; then
+    printf "on"
+  else
+    printf "auto"
+  fi
+}
+
+ensure_hyprsunset() {
+  if ! pgrep -x hyprsunset >/dev/null 2>&1; then
+    if uwsm check is-active hyprland.desktop >/dev/null 2>&1; then
+      uwsm app -s b -- "$sunset" >/tmp/miku-hyprsunset.log 2>&1 &
+    else
+      "$sunset" >/tmp/miku-hyprsunset.log 2>&1 &
+    fi
+    for _ in {1..20}; do
+      pgrep -x hyprsunset >/dev/null 2>&1 && break
+      sleep 0.05
+    done
+    sleep 0.2
+  fi
+}
+
+restart_schedule() {
+  pkill -x hyprsunset >/dev/null 2>&1 || true
+  for _ in {1..20}; do
+    pgrep -x hyprsunset >/dev/null 2>&1 || break
+    sleep 0.05
+  done
+  sleep 0.2
+  if uwsm check is-active hyprland.desktop >/dev/null 2>&1; then
+    uwsm app -s b -- "$sunset" >/tmp/miku-hyprsunset.log 2>&1 &
+  else
+    "$sunset" >/tmp/miku-hyprsunset.log 2>&1 &
+  fi
+}
+
+set_mode() {
+  local target="$1"
+  case "$target" in
+    on)
+      printf "on\n" > "$mode_file"
+      printf "4000\n" > "$state_file"
+      ensure_hyprsunset
+      hyprctl hyprsunset temperature 4000 >/dev/null 2>&1 || true
+      "$HOME/.local/bin/miku-osd" message "Night light: on" weather-clear-night-symbolic
+      ;;
+    off)
+      printf "off\n" > "$mode_file"
+      rm -f "$state_file"
+      pkill -x hyprsunset >/dev/null 2>&1 || true
+      "$HOME/.local/bin/miku-osd" message "Night light: off" weather-clear-symbolic
+      ;;
+    auto)
+      printf "auto\n" > "$mode_file"
+      rm -f "$state_file"
+      restart_schedule
+      "$HOME/.local/bin/miku-osd" message "Night light: auto" weather-clear-symbolic
+      ;;
+  esac
+}
+
+case "${1:-toggle}" in
+  toggle)
+    mode="$(current_mode)"
+    case "$mode" in
+      auto) set_mode on ;;
+      on) set_mode off ;;
+      *) set_mode auto ;;
+    esac
+    ;;
+  on|off|auto)
+    set_mode "$1"
+    ;;
+  scheduled)
+    set_mode auto
+    ;;
+  status)
+    current_mode
+    printf "\n"
+    ;;
+  startup)
+    mode="$(current_mode)"
+    if [[ "$mode" == "off" ]]; then
+      exit 0
+    elif [[ "$mode" == "on" ]]; then
+      ensure_hyprsunset
+      hyprctl hyprsunset temperature 4000 >/dev/null 2>&1 || true
+      exit 0
+    fi
+    if uwsm check is-active hyprland.desktop >/dev/null 2>&1; then
+      exec uwsm app -s b -- "$sunset"
+    fi
+    exec "$sunset"
+    ;;
+  *)
+    printf "usage: %s {toggle|on|off|auto|scheduled|status|startup}\n" "$0" >&2
+    exit 2
+    ;;
+esac

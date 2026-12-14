@@ -1,0 +1,71 @@
+# Reviewed Arch package set for the current Miku desktop.
+# This file is documentation; install only packages appropriate for your system.
+
+# Session and shell
+hyprland
+hypridle
+hyprlock
+hyprpaper
+hyprpolkitagent
+quickshell
+# The Caelestia dashboard additionally requires the AUR package
+# caelestia-shell, whose quickshell-git dependency replaces this package.
+# Used for transient application/background scopes; the compositor session itself is plain Hyprland.
+uwsm
+waybar
+swayosd
+rofi
+kitty
+foot
+btop
+fastfetch
+fish
+starship
+eza
+zoxide
+direnv
+translate-shell
+
+# Desktop integration
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xdg-utils
+networkmanager
+network-manager-applet
+blueman
+udiskie
+nwg-look
+papirus-icon-theme
+ttf-jetbrains-mono-nerd
+noto-fonts-cjk
+
+# Audio, media and capture
+pipewire
+pipewire-pulse
+wireplumber
+playerctl
+pavucontrol
+cava
+grim
+slurp
+satty
+wf-recorder
+brightnessctl
+hyprsunset
+
+# Runtime tools used by Miku scripts
+bash
+coreutils
+curl
+findutils
+git
+jq
+libarchive
+libnotify
+matugen
+procps-ng
+python
+rsync
+systemd
+util-linux
+wl-clipboard

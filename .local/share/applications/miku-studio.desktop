@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Miku Settings
+Comment=Miku desktop settings
+Exec=miku-caelestia-settings
+Icon=preferences-desktop
+Terminal=false
+Categories=Settings;Utility;
+Keywords=Miku;Desktop;Customization;

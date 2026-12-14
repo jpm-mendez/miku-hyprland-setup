@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Pin or unpin applications in the Miku sidebar."""
+import configparser
+import json
+import subprocess
+from pathlib import Path
+
+home = Path.home()
+cfg = home / ".config/miku/pinned-apps.json"
+DEFAULT_PINS = ["brave", "kitty", "dolphin", "steam", "code", "antigravity"]
+
+
+def load_pins():
+    try:
+        data = json.loads(cfg.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            return [str(x) for x in data if str(x).strip()]
+    except (OSError, ValueError):
+        pass
+    return list(DEFAULT_PINS)
+
+
+def save_pins(pins):
+    cfg.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cfg.with_suffix(".tmp")
+    tmp.write_text(json.dumps(pins, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(cfg)
+
+
+def desktop_apps():
+    apps = {}
+    for folder in (Path("/usr/share/applications"), home / ".local/share/applications"):
+        if not folder.is_dir():
+            continue
+        for p in sorted(folder.glob("*.desktop")):
+            cp = configparser.ConfigParser(interpolation=None)
+            try:
+                cp.read(p, encoding="utf-8")
+            except Exception:
+                continue
+            if "Desktop Entry" not in cp:
+                continue
+            entry = cp["Desktop Entry"]
+            if entry.get("NoDisplay", "").lower() == "true" or entry.get("Hidden", "").lower() == "true":
+                continue
+            if entry.get("Type", "Application") != "Application":
+                continue
+            name = entry.get("Name", p.stem)
+            icon = entry.get("Icon", "")
+            app_id = p.stem.lower()
+            apps[app_id] = (name, icon)
+    return sorted(((k, v[0], v[1]) for k, v in apps.items()), key=lambda x: x[1].lower())
+
+
+def rofi(rows, prompt):
+    theme = home / ".config/rofi/list.rasi"
+    cmd = ["rofi", "-dmenu", "-i", "-show-icons", "-format", "i", "-p", prompt]
+    if theme.is_file():
+        cmd += ["-theme", str(theme)]
+    res = subprocess.run(cmd, input="\n".join(rows), text=True, capture_output=True)
+    ans = res.stdout.strip()
+    return int(ans) if res.returncode == 0 and ans.isdigit() else None
+
+
+def main():
+    pins = load_pins()
+    action = rofi(["Pin an application", "Unpin an application", "Reset to default"], "Pinned apps")
+    if action == 0:
+        all_apps = desktop_apps()
+        candidates = [(aid, name, icon) for aid, name, icon in all_apps if aid not in [p.lower() for p in pins] and name.lower() not in [p.lower() for p in pins]]
+        if not candidates:
+            return
+        idx = rofi([f"{name}\0icon\x1f{icon}" if icon else name for _, name, icon in candidates], "Pin app")
+        if idx is not None:
+            pins.append(candidates[idx][0])
+            save_pins(pins)
+    elif action == 1:
+        if not pins:
+            return
+        idx = rofi(pins, "Unpin app")
+        if idx is not None:
+            pins.pop(idx)
+            save_pins(pins)
+    elif action == 2:
+        save_pins(DEFAULT_PINS)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,263 @@
+[
+  {
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "reload_style_on_change": true,
+    "id": "miku-context",
+    "output": "HDMI-A-1",
+    "spacing": 0,
+    "modules-left": [
+      "group/navigation"
+    ],
+    "modules-center": [
+      "group/context"
+    ],
+    "modules-right": [],
+    "group/navigation": {
+      "orientation": "horizontal",
+      "modules": [
+        "ext/workspaces"
+      ]
+    },
+    "group/context": {
+      "orientation": "horizontal",
+      "modules": [
+        "hyprland/window"
+      ]
+    },
+    "hyprland/window": {
+      "format": "{title}",
+      "max-length": 42,
+      "separate-outputs": true,
+      "rewrite": {
+        "": "MIKU@ARCH"
+      }
+    },
+    "ext/workspaces": {
+      "format": "{name}",
+      "all-outputs": false,
+      "active-only": false,
+      "ignore-hidden": true,
+      "sort-by-name": false,
+      "sort-by-coordinates": true,
+      "on-click": "activate"
+    }
+  },
+  {
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "reload_style_on_change": true,
+    "id": "miku-command",
+    "output": "DP-4",
+    "spacing": 0,
+    "modules-left": [
+      "group/navigation"
+    ],
+    "modules-center": [
+      "group/time"
+    ],
+    "modules-right": [
+      "group/controls"
+    ],
+    "group/navigation": {
+      "orientation": "horizontal",
+      "modules": [
+        "custom/miku",
+        "ext/workspaces"
+      ]
+    },
+    "custom/miku": {
+      "exec": "~/.local/bin/miku-arch-workspace waybar",
+      "return-type": "json",
+      "format": "{}",
+      "interval": 300,
+      "signal": 12,
+      "on-click": "~/.local/bin/miku-arch-workspace toggle",
+      "on-click-right": "~/.local/bin/miku-arch-workspace system"
+    },
+    "group/time": {
+      "orientation": "horizontal",
+      "modules": [
+        "clock"
+      ]
+    },
+    "clock": {
+      "interval": 60,
+      "format": "{:%H:%M}",
+      "format-alt": "{:%A // %B %d // week %V}",
+      "tooltip-format": "<tt><small>{calendar}</small></tt>",
+      "calendar": {
+        "mode": "month",
+        "weeks-pos": "right",
+        "on-scroll": 1,
+        "format": {
+          "months": "<b>{}</b>",
+          "days": "{}",
+          "weeks": "W{}",
+          "weekdays": "<b>{}</b>",
+          "today": "<b><u>{}</u></b>"
+        }
+      }
+    },
+    "group/controls": {
+      "orientation": "horizontal",
+      "modules": [
+        "custom/recording",
+        "custom/gaming",
+        "pulseaudio",
+        "network",
+        "custom/controls"
+      ]
+    },
+    "custom/recording": {
+      "exec": "~/.local/bin/miku-record-status",
+      "return-type": "json",
+      "signal": 8,
+      "exec-on-event": false,
+      "on-click": "~/.local/bin/miku-record output"
+    },
+    "custom/gaming": {
+      "exec": "~/.local/bin/miku-game-mode waybar",
+      "return-type": "json",
+      "signal": 9,
+      "exec-on-event": false,
+      "on-click": "~/.local/bin/miku-game-mode toggle"
+    },
+    "pulseaudio": {
+      "scroll-step": 5,
+      "format": "{icon}  {volume}%",
+      "format-muted": "\udb81\udf5f  muted",
+      "format-icons": {
+        "headphone": "\uf025",
+        "default": [
+          "\uf026",
+          "\uf027",
+          "\uf028"
+        ]
+      },
+      "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "on-click-right": "pavucontrol"
+    },
+    "network": {
+      "format-wifi": "\uf1eb  {essid}",
+      "format-ethernet": "\udb80\ude00  LAN",
+      "format-linked": "\udb80\ude00  linked",
+      "format-disconnected": "\udb81\uddaa  offline",
+      "tooltip-format": "{ifname} \u00b7 {ipaddr}\n\u2193 {bandwidthDownBytes}  \u2191 {bandwidthUpBytes}",
+      "on-click": "nm-connection-editor",
+      "max-length": 18
+    },
+    "custom/controls": {
+      "format": "\udb81\udc93",
+      "tooltip-format": "Miku controls\nLeft click: notifications\nRight click: quick settings",
+      "on-click": "~/.local/bin/miku-end4-notifications toggle",
+      "on-click-right": "~/.local/bin/miku-quick-settings"
+    },
+    "ext/workspaces": {
+      "format": "{name}",
+      "all-outputs": false,
+      "active-only": false,
+      "ignore-hidden": true,
+      "sort-by-name": false,
+      "sort-by-coordinates": true,
+      "on-click": "activate"
+    }
+  },
+  {
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "reload_style_on_change": true,
+    "id": "miku-information",
+    "output": "HDMI-A-5",
+    "spacing": 0,
+    "modules-left": [
+      "group/navigation"
+    ],
+    "modules-center": [
+      "group/hardware"
+    ],
+    "modules-right": [
+      "group/status"
+    ],
+    "group/navigation": {
+      "orientation": "horizontal",
+      "modules": [
+        "ext/workspaces"
+      ]
+    },
+    "group/hardware": {
+      "orientation": "horizontal",
+      "drawer": {
+        "transition-duration": 0,
+        "children-class": "hardware-detail",
+        "transition-left-to-right": true
+      },
+      "modules": [
+        "custom/system",
+        "cpu",
+        "memory",
+        "custom/gpu"
+      ]
+    },
+    "custom/system": {
+      "format": "\uf4bc  SYS",
+      "tooltip-format": "System telemetry \u00b7 hover to expand"
+    },
+    "cpu": {
+      "interval": 3,
+      "format": "CPU {usage}%",
+      "tooltip": true
+    },
+    "memory": {
+      "interval": 3,
+      "format": "RAM {percentage}%",
+      "tooltip-format": "RAM {used:0.1f} / {total:0.1f} GiB"
+    },
+    "custom/gpu": {
+      "exec": "~/.local/bin/miku-gpu-status",
+      "return-type": "json",
+      "interval": 5,
+      "tooltip": true
+    },
+    "group/status": {
+      "orientation": "horizontal",
+      "modules": [
+        "tray",
+        "custom/notifications"
+      ]
+    },
+    "tray": {
+      "icon-size": 15,
+      "spacing": 8
+    },
+    "custom/notifications": {
+      "exec": "~/.local/bin/miku-end4-notifications waybar",
+      "return-type": "json",
+      "escape": true,
+      "interval": 15,
+      "on-click": "~/.local/bin/miku-end4-notifications toggle",
+      "on-click-right": "~/.local/bin/miku-end4-notifications dnd-toggle"
+    },
+    "ext/workspaces": {
+      "format": "{name}",
+      "all-outputs": false,
+      "active-only": false,
+      "ignore-hidden": true,
+      "sort-by-name": false,
+      "sort-by-coordinates": true,
+      "on-click": "activate"
+    }
+  }
+]

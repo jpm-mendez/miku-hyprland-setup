@@ -1,0 +1,7 @@
+miku-clipboard@.service
+miku-automount.service
+miku-osd.service
+hypridle.service.d/50-miku.conf
+miku-notifications.service
+hyprpolkitagent.service.d/50-miku.conf
+app-nm\x2dapplet@autostart.service.d/50-miku.conf

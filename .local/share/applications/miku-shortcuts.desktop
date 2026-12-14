@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Miku Shortcuts
+Comment=Miku keyboard reference
+Exec=miku-end4-surface cheatsheet
+Icon=help-browser
+Terminal=false
+Categories=Settings;Utility;
+Keywords=Miku;Desktop;Customization;

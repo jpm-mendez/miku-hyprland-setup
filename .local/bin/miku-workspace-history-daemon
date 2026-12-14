@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Compatibility entry point: one capture, never a polling loop.
+exec "$HOME/.local/bin/miku-workspace-capture" --visible

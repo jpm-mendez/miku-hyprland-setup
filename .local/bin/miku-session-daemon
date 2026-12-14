@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Native Lua now owns saves. Compatibility initialization only.
+exec "$HOME/.local/bin/miku-session-save" --initialize

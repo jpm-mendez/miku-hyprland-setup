@@ -1,0 +1,22 @@
+.DS_Store
+*.log
+*.tmp
+*.part
+.cache/
+__pycache__/
+*.pyc
+.local/state/
+.ssh/
+.gnupg/
+**/credentials*
+**/*token*
+**/*secret*
+# Semantic color tokens are recovery data, not authentication credentials.
+!.config/miku/theme/default/tokens.json
+!.config/miku/menus/tokens/
+!.config/miku/menus/tokens/*.json
+.config/miku/theme/generations/
+.config/miku/theme/.lock
+.config/miku/theme/reload-pending.json
+.config/miku/theme/.current-next
+.config/miku/theme/.reload-pending

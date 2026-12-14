@@ -1,0 +1,17 @@
+general {
+    lock_cmd = pidof hyprlock || hyprlock
+    before_sleep_cmd = loginctl lock-session
+    after_sleep_cmd = hyprctl dispatch 'hl.dsp.dpms({action = "enable"})'
+}
+
+listener {
+    timeout = 900
+    on-timeout = loginctl lock-session
+}
+
+listener {
+    timeout = 960
+    # Blank the screens behind hyprlock.
+    on-timeout = @SLEEP@
+    on-resume = hyprctl dispatch 'hl.dsp.dpms({action = "enable"})'
+}

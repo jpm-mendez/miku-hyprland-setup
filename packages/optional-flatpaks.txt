@@ -1,0 +1,22 @@
+# Optional personal applications. install.sh reads this only with --with-flatpaks.
+com.brave.Browser
+com.discordapp.Discord
+com.github.finefindus.eyedropper
+com.github.phase1geo.minder
+com.github.wwmm.easyeffects
+com.slack.Slack
+com.spotify.Client
+com.valvesoftware.Steam
+com.visualstudio.code
+de.leopoldluley.Clapgrep
+io.github.shiftey.Desktop
+io.github.sugarycandybar.Hosty
+net.labymod.LabyMod
+org.gimp.GIMP
+org.kde.elisa
+org.kde.kdenlive
+org.kde.konsole
+org.telegram.desktop
+org.videolan.VLC
+org.vinegarhq.Sober
+org.winehq.Wine

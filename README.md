@@ -1,0 +1,63 @@
+# Miku Desktop
+
+A Hatsune Miku themed Arch Linux + Hyprland desktop: teal and pink, with a custom
+sidebar, dashboard, rain lock screen, Light/Miku/Dark appearances and recovery tools.
+
+> **Status: untested adaptation.** The files have only been checked for syntax.
+> The test scripts have not been run, and nobody has logged into this desktop yet.
+
+Adapted from [Denoax/konata-hyprland-dotfiles](https://github.com/Denoax/konata-hyprland-dotfiles)
+(MIT, © 2026 Mani / Denoax). The design and engineering are theirs. This version renames it,
+recolours it and replaces the character artwork.
+
+## Art
+
+The character pictures are fan art by other people, not covered by this repo's MIT license. See
+[ART_CREDITS.md](ART_CREDITS.md). To use your own, replace a file below, keeping its name and size.
+
+| What | File | Size |
+| --- | --- | --- |
+| Wallpapers | `.local/share/wallpapers/miku-command-center/{left,center,right}.png` | 1920×1080 |
+| Animated wallpapers | `.local/share/wallpapers/miku-command-center/animated/*.webp` | 1920×1080 |
+| Selected wallpaper | `.local/share/wallpapers/miku-command-center/v2/selected.png` | 1920×1080 |
+| Lock screen backdrop | `.config/miku/lockscreen/current-wallpaper/miku-workshop-3569997458.png` | 1920×1080 |
+| Lock screen rain art | `.config/miku/lockscreen/mono-rain/background/*.png` | 1672×941 |
+| Lock screen avatar | `.config/miku/lockscreen/mono-rain/avatar/miku-avatar-512.png` | 512×512 |
+| Sidebar avatar | `.config/quickshell/miku/sidebar/assets/art/` | 720×720 |
+| User avatar | `.local/share/miku/avatar.png` | 512×512 |
+| Fastfetch art | `.config/fastfetch/assets/` | see each file |
+
+`tests/lockscreen.py` pins checksums for three lock screen images. Update them if you swap those.
+
+## Install
+
+You need Arch Linux with Hyprland. Read [docs/INSTALL.md](docs/INSTALL.md) and
+[docs/HARDWARE_PROFILE.md](docs/HARDWARE_PROFILE.md) first: the packages assume the original
+author's NVIDIA graphics.
+
+```bash
+git clone https://github.com/jpm-mendez/miku-hyprland-dotfiles.git
+cd miku-hyprland-dotfiles
+```
+
+Set up your monitors first (one, two or three). List them from left to right, with the names
+from `hyprctl monitors`:
+
+```bash
+./configure-monitors.py eDP-1                                   # one
+./configure-monitors.py DP-1:1920x1080@144 HDMI-A-1             # two, the first is primary
+./configure-monitors.py HDMI-A-1 DP-4 HDMI-A-5                  # three, the middle is primary
+```
+
+The `:WIDTHxHEIGHT@HZ` part is optional, and `--primary NAME` picks the main screen of two.
+The script rewrites the Hyprland, Waybar, hyprpaper, hyprlock, hypridle and Quickshell files from
+the templates in `monitors/`, so make lasting edits to those files in the templates. The Simple
+wallpaper mode shows `v2/selected.png` on every screen. Animated and Static modes use the
+`center` image on one monitor, `left` and `center` on two, and all three on three. Then run `./install.sh --dry-run` to preview
+and `./install.sh` to install. Keep a second desktop or a TTY available in case it does not start.
+
+## Docs
+
+[Keybinds](docs/KEYBINDS.md) · [Customization](docs/CUSTOMIZATION.md) ·
+[Architecture](docs/ARCHITECTURE.md) · [Recovery](docs/RECOVERY.md) ·
+[Third-party notices](THIRD_PARTY_NOTICES.md)

@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Pick a custom wallpaper from Pictures or Downloads and apply it."""
+import shutil
+import subprocess
+from pathlib import Path
+
+home = Path.home()
+wall_root = home / ".local/share/wallpapers/miku-command-center"
+TYPES = (".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif")
+
+
+def pictures():
+    found = []
+    for name in ("Pictures", "Downloads"):
+        base = home / name
+        if not base.is_dir():
+            continue
+        for pattern in ("*", "*/*"):
+            found += [p for p in base.glob(pattern) if p.is_file() and p.suffix.lower() in TYPES]
+    return sorted(set(found), key=lambda p: p.stat().st_mtime, reverse=True)
+
+
+def rofi(rows, prompt):
+    theme = home / ".config/rofi/wallpaper.rasi"
+    if not theme.is_file():
+        theme = home / ".config/rofi/list.rasi"
+    cmd = ["rofi", "-dmenu", "-i", "-show-icons", "-format", "i", "-p", prompt, "-theme", str(theme)]
+    res = subprocess.run(cmd, input="\n".join(rows), text=True, capture_output=True)
+    ans = res.stdout.strip()
+    return int(ans) if res.returncode == 0 and ans.isdigit() else None
+
+
+def main():
+    files = pictures()
+    if not files:
+        subprocess.run(["rofi", "-e", "Put a wallpaper image in your Pictures or Downloads folder first."])
+        return
+    idx = rofi([f"{p.name}\0icon\x1f{p}" for p in files], "Custom wallpaper")
+    if idx is None:
+        return
+    chosen = files[idx]
+    (wall_root / "v2").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(chosen, wall_root / "v2/selected.png")
+    shutil.copy2(chosen, wall_root / "center.png")
+    subprocess.run([str(home / ".local/bin/miku-wallpaper-select"), str(chosen)], check=True)
+
+
+if __name__ == "__main__":
+    main()

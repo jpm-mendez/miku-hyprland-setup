@@ -1,0 +1,168 @@
+$font = JetBrainsMono Nerd Font
+$lock = ~/.config/miku/lockscreen/mono-rain
+$backdrop = ~/.config/miku/lockscreen/current-wallpaper/miku-workshop-3569997458.png
+
+general {
+    hide_cursor = true
+}
+
+animations {
+    enabled = true
+    bezier = miku, 0.16, 1, 0.3, 1
+    animation = fadeIn, 1, 4, miku
+    animation = fadeOut, 1, 5, miku
+    animation = inputFieldDots, 1, 2, miku
+    animation = inputFieldColors, 1, 2, miku
+}
+
+@BACKGROUNDS@
+
+# The native-resolution backdrop matches Miku's shipped Wallpaper Engine default.
+# One decorative command surface keeps the lock screen alive without embedding a
+# second wallpaper renderer. It never receives input; Hyprlock/PAM remain the only
+# lock and authentication owners.
+label {
+    monitor = @PRIMARY@
+    text = cmd[update:125] $lock/miku-lock-rain-frame
+    color = rgba(91, 176, 165, 0.45)
+    font_size = 13
+    font_family = $font
+    text_align = left
+    position = 28, 0
+    halign = left
+    valign = center
+    zindex = -1
+}
+
+# Authentication card, centered over the left-side rain without covering Miku.
+shape {
+    monitor = @PRIMARY@
+    size = 440, 630
+    color = rgba(3, 11, 10, 0.76)
+    rounding = 20
+    border_size = 1
+    border_color = rgba(89, 193, 179, 0.40)
+    shadow_passes = 3
+    shadow_size = 12
+    shadow_color = rgba(0, 0, 0, 0.72)
+    shadow_boost = 1.2
+    position = -443, 0
+    halign = center
+    valign = center
+    zindex = 0
+}
+
+label {
+    monitor = @PRIMARY@
+    text = $TIME
+    color = rgba(221, 241, 239, 1.0)
+    font_size = 84
+    font_family = $font
+    position = -443, 238
+    halign = center
+    valign = center
+    zindex = 1
+}
+
+label {
+    monitor = @PRIMARY@
+    text = cmd[update:60000] date +"%a, %b %d" | tr '[:lower:]' '[:upper:]'
+    color = rgba(149, 190, 184, 0.92)
+    font_size = 18
+    font_family = $font
+    position = -443, 166
+    halign = center
+    valign = center
+    zindex = 1
+}
+
+shape {
+    monitor = @PRIMARY@
+    size = 48, 1
+    color = rgba(113, 198, 186, 0.48)
+    rounding = 1
+    position = -443, 130
+    halign = center
+    valign = center
+    zindex = 1
+}
+
+image {
+    monitor = @PRIMARY@
+    path = $lock/avatar/miku-avatar-512.png
+    size = 124
+    rounding = -1
+    border_size = 2
+    border_color = rgba(153, 233, 222, 0.90)
+    shadow_passes = 3
+    shadow_size = 10
+    shadow_color = rgba(40, 189, 168, 0.46)
+    shadow_boost = 1.1
+    position = -443, 58
+    halign = center
+    valign = center
+    zindex = 1
+}
+
+label {
+    monitor = @PRIMARY@
+    text = K O N A
+    color = rgba(212, 238, 234, 0.98)
+    font_size = 18
+    font_family = $font
+    position = -443, -32
+    halign = center
+    valign = center
+    zindex = 1
+}
+
+label {
+    monitor = @PRIMARY@
+    text = $USER
+    color = rgba(129, 173, 167, 0.95)
+    font_size = 13
+    font_family = $font
+    position = -443, -62
+    halign = center
+    valign = center
+    zindex = 1
+}
+
+input-field {
+    monitor = @PRIMARY@
+    size = 360, 58
+    outline_thickness = 1
+    inner_color = rgba(8, 23, 21, 0.92)
+    outer_color = rgba(83, 180, 168, 0.72)
+    check_color = rgba(101, 233, 214, 0.96)
+    fail_color = rgba(213, 112, 119, 0.94)
+    capslock_color = rgba(225, 186, 109, 0.94)
+    numlock_color = rgba(83, 180, 168, 0.72)
+    font_color = rgba(211, 242, 237, 1.0)
+    fade_on_empty = false
+    rounding = 12
+    font_family = $font
+    placeholder_text = Enter password
+    check_text = Checking…
+    fail_text = Try again · $FAIL
+    dots_size = 0.22
+    dots_spacing = 0.28
+    dots_center = true
+    hide_input = false
+    position = -443, -144
+    halign = center
+    valign = center
+    zindex = 1
+}
+
+label {
+    monitor = @PRIMARY@
+    text = GOOD THINGS AWAIT  //  らき☆すた
+    color = rgba(105, 145, 140, 0.78)
+    font_size = 10
+    font_family = $font
+    position = -443, -240
+    halign = center
+    valign = center
+    zindex = 1
+}

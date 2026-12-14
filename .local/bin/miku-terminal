@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+foot="$HOME/.local/opt/miku-pkgs/foot/usr/bin/foot"
+if [[ ! -x "$foot" ]]; then
+    foot="$(command -v foot || true)"
+fi
+[[ -n "$foot" ]] || { printf 'Miku terminal: Foot is unavailable; run miku-install-deps.\n' >&2; exit 1; }
+
+exec "$foot" \
+    --app-id=MikuTerminal \
+    --title='Miku Terminal' \
+    "$HOME/.local/bin/miku-scratch-shell" terminal

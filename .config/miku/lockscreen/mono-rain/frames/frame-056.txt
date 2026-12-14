@@ -1,0 +1,35 @@
+    { }     ] &gt;     0 z         0     1    
+    x &gt;     1 .     z 1         [     |    
+    * *     &gt; k     z / M       z     #    
+    | x     { .     + / I       k     /    
+    \ z     # +   M 0 # K     M +   M k    
+    * &lt;       /   I + &lt; U     I z   I \    
+    +             K : . [     K &lt;   K      
+    x           M U }   |     U #   U      
+                I [ &lt;   }     + +   |   M  
+                K |     \     + /   x   I  
+                U [     |     &lt; # 3 x   K  
+                ] {     &gt;     x { 9 z   U  
+        M       \ .     \     # . &gt; &gt;   &gt;  
+        I       k {     \     / # &lt; *   /  
+        K       &lt; |     z     0   ] :   }  
+  S     U       &lt; |           0   z &gt;   x  
+  I     :       . #         M :   / z   }  
+  N     0       &lt; .       M I x   { }   [  
+  G     #       \ +       I K +   x *   1  
+3 :     #       0 1       K U :   } \   x  
+9 &gt;     * S     k x       U \ 0   . +   k S
+0 *     [ I     &gt; }       1 x x   .     : I
+{ z     k N     ] .       &lt; { .   &lt;       N
+} #     } G     {         + +     [       G
+* \       z               { ]     *       .
+# /       }               k .     &lt;       0
+0 &lt;       }               } [     0       &gt;
+/ .       [               ] |     &lt;       :
++ :       k               /               \
+] /       &lt;               *           3   1
+0 #       x               0           9   \
+\ |       | M       M                 &lt;   0
+&lt;         z I       I                 {   ]
++     S   / K       K                 \   \
+0     I   { U M     U                 &lt;   k

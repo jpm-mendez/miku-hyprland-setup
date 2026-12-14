@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Small themed menu for translate, AI and anime.
+theme="$HOME/.config/rofi/list.rasi"
+choice=$(printf '%s\n' 'Translate to English' 'Translate to Japanese' 'Translate to Filipino' \
+    'Ask AI (opens Claude)' 'Anime list (opens MyAnimeList)' | rofi -dmenu -i -p 'Miku' -theme "$theme") || exit 0
+
+translate() {
+    pkill -f 'quickshell/miku/translate' || true
+    MIKU_LANG=$1 exec quickshell -p "$HOME/.config/quickshell/miku/translate"
+}
+
+case "$choice" in
+    *English) translate en ;;
+    *Japanese) translate ja ;;
+    *Filipino) translate tl ;;
+    'Ask AI'*) xdg-open 'https://claude.ai' ;;
+    'Anime list'*) xdg-open 'https://myanimelist.net' ;;
+esac

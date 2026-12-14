@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+theme="$HOME/.config/rofi/audio.rasi"
+records="$(mktemp)"
+trap 'rm -f "$records"' EXIT
+
+pactl -f json list sink-inputs | jq -r '
+  .[] |
+  (.properties["application.name"] // .properties["media.name"] // "Unknown app") as $name |
+  (.volume | to_entries[0].value.value_percent // "?") as $volume |
+  [(.index|tostring), $name,
+   ("" + (if .mute then "󰝟" else "" end) + "  " + $name + "  ·  " + $volume)] |
+  @tsv
+' > "$records"
+
+if [[ ! -s "$records" ]]; then
+  notify-send -a 'Miku Audio' 'No app audio streams' 'Play something first, then reopen the mixer.'
+  exit 0
+fi
+
+if [[ "${1:-}" == "--check" ]]; then
+  printf 'audio_streams=%s\n' "$(wc -l < "$records")"
+  cut -f2 "$records"
+  exit 0
+fi
+
+choice="$(cut -f3- "$records" | rofi -dmenu -i -p 'App mixer' -no-custom -format i -theme "$theme")" || exit 0
+# Rofi returns the original row index even when labels repeat or sorting changes.
+[[ "$choice" =~ ^[0-9]+$ ]] || exit 0
+record="$(awk -v selected_row="$choice" 'NR == selected_row + 1 {print; exit}' "$records")"
+[[ -n "$record" ]] || exit 0
+index="$(cut -f1 <<< "$record")"
+name="$(cut -f2 <<< "$record")"
+[[ -n "$index" ]] || exit 0
+
+action="$(printf '%s\n' 'Volume +5%' 'Volume -5%' 'Toggle mute' 'Set 100%' 'Set 50%' | \
+  rofi -dmenu -i -p "$name" -theme "$theme")" || exit 0
+case "$action" in
+  'Volume +5%') pactl set-sink-input-volume "$index" +5% ;;
+  'Volume -5%') pactl set-sink-input-volume "$index" -5% ;;
+  'Toggle mute') pactl set-sink-input-mute "$index" toggle ;;
+  'Set 100%') pactl set-sink-input-volume "$index" 100% ;;
+  'Set 50%') pactl set-sink-input-volume "$index" 50% ;;
+  *) exit 0 ;;
+esac
+"$HOME/.local/bin/miku-osd" message "$name audio updated" audio-volume-high-symbolic || true
+"$HOME/.local/bin/miku-menu-sound"

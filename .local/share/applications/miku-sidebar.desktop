@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Miku Sidebar
+Comment=Open the Miku navigation sidebar
+Exec=miku-sidebar show
+Icon=view-sidetree
+Terminal=false
+Categories=Utility;

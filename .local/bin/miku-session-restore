@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state_root="${XDG_STATE_HOME:-$HOME/.local/state}/miku"
+session_file="$state_root/session.json"
+enabled_file="$state_root/session-restore-enabled"
+
+if [[ "${1:-}" == "--startup" && ! -f "$enabled_file" ]]; then
+  exit 0
+fi
+[[ -s "$session_file" ]] || exit 0
+
+# Keep event saves from replacing the startup snapshot during restoration.
+exec 9>"$state_root/session.lock"
+flock -w 10 9 || exit 1
+
+restored=0
+while IFS=$'\t' read -r class workspace command_json floating fullscreen x y width height; do
+  if hyprctl clients -j | jq -e --arg class "$class" 'any(.[]; (.class | ascii_downcase) == ($class | ascii_downcase))' >/dev/null; then
+    continue
+  fi
+
+  mapfile -t command < <(jq -r '.[]' <<< "$command_json")
+  uwsm app -- "${command[@]}" 9>&- >/dev/null 2>&1 &
+  address=''
+  for _ in {1..80}; do
+    address="$(hyprctl clients -j | jq -r --arg class "$class" '.[] | select((.class | ascii_downcase) == ($class | ascii_downcase)) | .address' | tail -n1)"
+    [[ -n "$address" ]] && break
+    sleep 0.1
+  done
+  if [[ -n "$address" ]]; then
+    hyprctl dispatch "hl.dsp.window.move({ workspace = $workspace, follow = false, window = \"address:$address\" })" >/dev/null || true
+    if [[ "$floating" == "true" ]]; then
+      hyprctl dispatch "hl.dsp.window.float({ action = \"enable\", window = \"address:$address\" })" >/dev/null || true
+      hyprctl dispatch "hl.dsp.window.resize({ x = $width, y = $height, relative = false, window = \"address:$address\" })" >/dev/null || true
+      hyprctl dispatch "hl.dsp.window.move({ x = $x, y = $y, relative = false, window = \"address:$address\" })" >/dev/null || true
+    fi
+    if [[ "$fullscreen" != "0" ]]; then
+      hyprctl dispatch "hl.dsp.window.fullscreen({ action = \"set\", window = \"address:$address\" })" >/dev/null || true
+    fi
+    restored=$((restored + 1))
+  fi
+done < <(jq -r '.[] | [
+  .class, (.workspace|tostring), (.command|tojson),
+  ((.floating // false)|tostring), ((.fullscreen // 0)|tostring),
+  ((.x // 0)|tostring), ((.y // 0)|tostring),
+  ((.width // 900)|tostring), ((.height // 650)|tostring)
+] | @tsv' "$session_file")
+
+flock -u 9
+"$HOME/.local/bin/miku-session-save" --quiet
+
+if [[ "${1:-}" != "--startup" ]]; then
+  notify-send -a 'Miku Session' 'Session restored' "$restored apps reopened."
+fi

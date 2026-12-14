@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Miku Music
+Comment=Music playback and audio output
+Exec=miku-music-popup
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=music;media;player;Miku;

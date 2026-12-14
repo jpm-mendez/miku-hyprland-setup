@@ -1,0 +1,23 @@
+{
+  "name": "Miku Frost",
+  "surface": "#E6FFFD",
+  "surface_alt": "#DDF9F6",
+  "surface_elevated": "#FFFFFF",
+  "surface_pressed": "#CCF4F0",
+  "text": "#1E3735",
+  "text_secondary": "#567774",
+  "text_muted": "#799E9A",
+  "accent": "#00BDAD",
+  "accent_hover": "#00CCBA",
+  "accent_pressed": "#0BAB9E",
+  "accent_soft": "#71FFF2",
+  "outline": "#97E8E0",
+  "outline_strong": "#67D9CD",
+  "focus": "#00BAA9",
+  "danger": "#E66A74",
+  "warning": "#E0A24A",
+  "success": "#35C68A",
+  "shadow_rgba": "rgba(26,64,60,0.16)",
+  "glow_rgba": "rgba(0,186,169,0.24)",
+  "backdrop_rgba": "rgba(8,21,20,0.18)"
+}

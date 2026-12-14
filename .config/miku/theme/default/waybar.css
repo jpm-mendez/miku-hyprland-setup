@@ -1,0 +1,15 @@
+@define-color ink #0C1615;
+@define-color panel rgba(18, 31, 30, 0.94);
+@define-color panel-soft rgba(25, 45, 43, 0.9);
+@define-color line #3F6965;
+@define-color cyan #00CDBB;
+@define-color sky #00DFCC;
+@define-color text #E6FFFD;
+@define-color muted #B4EDE7;
+@define-color green #72DCB2;
+@define-color accent-on #0C1615;
+@define-color danger #FF91A4;
+@define-color accent-12 rgba(0, 205, 187, 0.12);
+@define-color accent-22 rgba(0, 205, 187, 0.22);
+@define-color accent-35 rgba(0, 205, 187, 0.35);
+@define-color secondary-line rgba(0, 223, 204, 0.24);

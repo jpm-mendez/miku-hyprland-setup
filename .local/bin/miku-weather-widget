@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Open the weather card, or close it if it is already open.
+pkill -f 'quickshell/miku/weather' && exit 0
+exec quickshell -p "$HOME/.config/quickshell/miku/weather"

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# "start" opens the desktop music widget; with no word it shows or hides it.
+if pgrep -f 'quickshell/miku/musicwidget' >/dev/null; then
+    [[ "${1:-}" == start ]] || pkill -f 'quickshell/miku/musicwidget'
+    exit 0
+fi
+exec quickshell -p "$HOME/.config/quickshell/miku/musicwidget"

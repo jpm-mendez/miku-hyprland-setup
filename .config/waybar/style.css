@@ -1,0 +1,168 @@
+@import "../miku/theme/current/waybar.css";
+
+* {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Only related modules share a surface; the outer layer stays transparent. */
+window#waybar,
+window#waybar > box {
+  background: transparent;
+  color: @text;
+  box-shadow: none;
+}
+
+#navigation,
+#context,
+#time,
+#controls,
+#hardware,
+#status {
+  background: @panel;
+  border: 1px solid @line;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  padding-top: 2px;
+  padding-bottom: 1px;
+}
+
+#navigation {
+  border-top: 0;
+  border-left: 0;
+  border-radius: 0 0 14px 0;
+  padding-left: 4px;
+}
+
+#controls,
+#status {
+  border-top: 0;
+  border-right: 0;
+  border-radius: 0 0 0 14px;
+}
+
+window#waybar.HDMI-A-1 #navigation {
+  border-color: @line;
+  box-shadow: 3px 3px 14px @accent-12;
+}
+#time { border-color: @secondary-line; }
+
+tooltip {
+  background: @ink;
+  border: 1px solid @line;
+  border-radius: 8px;
+}
+
+tooltip label { color: @text; padding: 8px; }
+
+#custom-miku {
+  color: @accent-text;
+  font-weight: 700;
+  padding: 0 12px;
+  border-right: 1px solid @accent-22;
+}
+
+#workspaces { padding: 2px 4px 1px 4px; }
+
+#workspaces button {
+  color: @text;
+  background: transparent;
+  border-radius: 4px;
+  min-width: 22px;
+  padding: 0 5px;
+  margin: 0 2px;
+  box-shadow: none;
+}
+
+#workspaces button.empty { color: @muted; }
+#workspaces button:hover { color: @text; background: @accent-12; }
+#workspaces button.active { color: @accent-on; background: @cyan; }
+#workspaces button.urgent { color: @accent-on; background: @danger; }
+
+#window { color: @muted; padding: 0 14px; }
+
+#clock {
+  color: @accent-text;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 16px;
+}
+
+
+#pulseaudio,
+#network,
+#custom-controls,
+#custom-system,
+#cpu,
+#memory,
+#custom-gpu,
+#tray,
+#custom-notifications { padding: 0 10px; }
+
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#custom-gpu { color: @text; }
+
+#custom-controls,
+#custom-system,
+#custom-notifications { color: @accent-text; }
+
+#custom-controls,
+#custom-notifications { border-left: 1px solid alpha(@muted, .20); }
+
+#hardware:hover { border-color: @line; }
+
+#custom-miku:hover,
+#custom-controls:hover,
+#custom-notifications:hover,
+#pulseaudio:hover,
+#network:hover { color: @text; }
+
+#custom-recording.recording,
+#custom-gaming.active {
+  padding: 0 10px;
+  border-right: 1px solid alpha(@muted, .20);
+}
+
+#custom-recording.recording { color: @danger; }
+#custom-gaming.active { color: @green; }
+
+#custom-recording.idle,
+#custom-gaming.inactive { padding: 0; margin: 0; }
+
+#network.disconnected,
+#pulseaudio.muted { color: @danger; }
+
+#pulseaudio-slider {
+  padding: 0 8px 0 2px;
+  margin: 0;
+}
+
+#pulseaudio-slider trough {
+  min-width: 64px;
+  min-height: 5px;
+  border-radius: 999px;
+  background: alpha(@muted, .25);
+}
+
+#pulseaudio-slider highlight {
+  min-height: 5px;
+  border-radius: 999px;
+  background: @cyan;
+}
+
+#pulseaudio-slider slider {
+  min-width: 10px;
+  min-height: 10px;
+  margin: -3px 0;
+  border-radius: 999px;
+  background: @accent-text;
+  border: 1px solid @panel;
+  box-shadow: none;
+}
