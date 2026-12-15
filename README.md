@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.gif" alt="Miku Desktop v1: Arch Linux, Hyprland, Light, Miku and Dark themes" width="100%"></p>
+
 # Miku Desktop
 
 A Hatsune Miku themed Arch Linux + Hyprland desktop: teal and pink, with a custom
