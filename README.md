@@ -7,7 +7,7 @@ sidebar, dashboard, rain lock screen, Light/Miku/Dark appearances and recovery t
 
 ## Desktop demonstrations
 
-Choose a theme to preview. Each theme has a full-width desktop capture you can select to open its video in GitHub's player, followed by screenshots of the dashboard, media controls, performance panel, terminal and weather widget.
+Choose a theme to preview. Each theme has a full-width playable video, followed by screenshots of the dashboard, media controls, performance panel, terminal and weather widget.
 
 **Themes:** [Miku](#miku-theme) · [Light](#light-theme) · [Dark](#dark-theme)
 
@@ -15,9 +15,9 @@ Choose a theme to preview. Each theme has a full-width desktop capture you can s
 
 The signature teal look, with pink highlights across the desktop and shell.
 
-<a href="assets/demo/miku/demo.mp4"><img src="assets/demo/miku/main-screen.png" alt="Miku theme desktop — select to play the full-size video demo" width="100%"></a>
+<img src="assets/demo/miku/main-screen.png" alt="Miku theme desktop — select to play the full-size video demo" width="100%">
 
-[▶ Open the full-size Miku video demo](assets/demo/miku/demo.mp4)
+<video controls width="100%" src="__VIDEO_MIKU__"></video>
 
 | Dashboard | Media controls |
 | --- | --- |
@@ -33,9 +33,9 @@ The signature teal look, with pink highlights across the desktop and shell.
 
 A bright, airy palette with pale surfaces and icy teal accents.
 
-<a href="assets/demo/light/demo.mp4"><img src="assets/demo/light/main-screen.png" alt="Light theme desktop — select to play the full-size video demo" width="100%"></a>
+<img src="assets/demo/light/main-screen.png" alt="Light theme desktop — select to play the full-size video demo" width="100%">
 
-[▶ Open the full-size Light video demo](assets/demo/light/demo.mp4)
+<video controls width="100%" src="__VIDEO_LIGHT__"></video>
 
 | Dashboard | Media controls |
 | --- | --- |
@@ -51,9 +51,9 @@ A bright, airy palette with pale surfaces and icy teal accents.
 
 A deep plum desktop with rose accents for a softer low-light look.
 
-<a href="assets/demo/dark/demo.mp4"><img src="assets/demo/dark/main-screen.png" alt="Dark theme desktop — select to play the full-size video demo" width="100%"></a>
+<img src="assets/demo/dark/main-screen.png" alt="Dark theme desktop — select to play the full-size video demo" width="100%">
 
-[▶ Open the full-size Dark video demo](assets/demo/dark/demo.mp4)
+<video controls width="100%" src="__VIDEO_DARK__"></video>
 
 | Dashboard | Media controls |
 | --- | --- |
