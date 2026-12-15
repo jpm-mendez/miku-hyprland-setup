@@ -8,10 +8,6 @@ sidebar, dashboard, rain lock screen, Light/Miku/Dark appearances and recovery t
 > **Status: untested adaptation.** The files have only been checked for syntax.
 > The test scripts have not been run, and nobody has logged into this desktop yet.
 
-Adapted from [Denoax/konata-hyprland-dotfiles](https://github.com/Denoax/konata-hyprland-dotfiles)
-(MIT, © 2026 Mani / Denoax). The design and engineering are theirs. This version renames it,
-recolours it and replaces the character artwork.
-
 ## Art
 
 The character pictures are fan art by other people, not covered by this repo's MIT license. See
