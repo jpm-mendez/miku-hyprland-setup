@@ -24,7 +24,7 @@
 
 ## Desktop demonstrations
 
-<p align="center">Three appearances, one layout. Each demo plays by itself, with the panels below it.</p>
+<p align="center">Three appearances, one layout.</p>
 
 <p align="center"><a href="#light-theme">Light</a> · <a href="#miku-theme">Miku</a> · <a href="#dark-theme">Dark</a></p>
 
