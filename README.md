@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<a href="#desktop-demonstrations">Showcase</a> ·
+<a href="#desktop-appearance">Showcase</a> ·
 <a href="docs/CUSTOMIZATION.md">Features</a> ·
 <a href="docs/KEYBINDS.md">Controls</a> ·
 <a href="#install">Install</a> ·
