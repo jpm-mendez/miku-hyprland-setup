@@ -24,10 +24,6 @@
 
 ## Desktop demonstrations
 
-<p align="center">Three appearances, one layout.</p>
-
-<p align="center"><a href="#light-theme">Light</a> · <a href="#miku-theme">Miku</a> · <a href="#dark-theme">Dark</a></p>
-
 ### Light theme
 
 > **Bright, airy and calm.** Pale frosted-glass panels float over the snow-blossom wallpaper, with icy teal on the workspace pills, progress rings and buttons. It is the easiest theme on the eyes in daylight.
