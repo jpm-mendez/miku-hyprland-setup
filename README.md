@@ -32,10 +32,10 @@
 
 > **Bright, airy and calm.** Pale frosted-glass panels float over the snow-blossom wallpaper, with icy teal on the workspace pills, progress rings and buttons. It is the easiest theme on the eyes in daylight.
 >
-> - 🖼️ **Wallpaper:** snow and cherry blossoms, with Miku peeking from behind a folding fan
-> - 🪟 **Panels:** translucent white glass with soft shadows
-> - 🎨 **Accent:** icy teal on the active workspace, rings, charts and the Play button
-> - 💻 **Terminal:** light glass with teal btop graphs and the Miku fastfetch art
+> - **Wallpaper:** snow and cherry blossoms, with Miku peeking from behind a folding fan
+> - **Panels:** translucent white glass with soft shadows
+> - **Accent:** icy teal on the active workspace, rings, charts and the Play button
+> - **Terminal:** light glass with teal btop graphs and the Miku fastfetch art
 
 <p align="center"><img src="assets/demo/light/demo.webp" alt="Light theme demo" width="100%"></p>
 
@@ -53,10 +53,10 @@
 
 > **The signature look.** Solid mint panels with deep teal text, and hot pink saved for the things you act on: the active workspace and the Play button. The same snow-blossom wallpaper keeps the colours vivid.
 >
-> - 🖼️ **Wallpaper:** the same snow-blossom scene as Light, so the mint stands out
-> - 🪟 **Panels:** solid mint-teal cards instead of glass
-> - 🎨 **Accent:** pink on the active workspace marker and the Play button
-> - 💻 **Terminal:** mint-tinted glass with teal graphs
+> - **Wallpaper:** the same snow-blossom scene as Light, so the mint stands out
+> - **Panels:** solid mint-teal cards instead of glass
+> - **Accent:** pink on the active workspace marker and the Play button
+> - **Terminal:** mint-tinted glass with teal graphs
 
 <p align="center"><img src="assets/demo/miku/demo.webp" alt="Miku theme demo" width="100%"></p>
 
@@ -74,10 +74,10 @@
 
 > **Soft, warm and easy at night.** Deep plum panels with rose accents for low-light use. The wallpaper changes to a glowing lantern among pink blossoms, and the terminal graphs turn rose-white.
 >
-> - 🖼️ **Wallpaper:** a glowing lantern and cherry blossoms in pink and lavender
-> - 🪟 **Panels:** near-black plum cards with rose highlights
-> - 🎨 **Accent:** rose on the active workspace, rings and the Play button
-> - 💻 **Terminal:** dark glass with rose-white cava bars
+> - **Wallpaper:** a glowing lantern and cherry blossoms in pink and lavender
+> - **Panels:** near-black plum cards with rose highlights
+> - **Accent:** rose on the active workspace, rings and the Play button
+> - **Terminal:** dark glass with rose-white cava bars
 
 <p align="center"><img src="assets/demo/dark/demo.webp" alt="Dark theme demo" width="100%"></p>
 
