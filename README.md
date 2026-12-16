@@ -2,7 +2,9 @@
 
 <h1 align="center">Miku Desktop</h1>
 
-<p align="center">A Hatsune Miku themed Arch Linux + Hyprland desktop: teal and pink, with a custom<br>sidebar, dashboard, rain lock screen, Light/Miku/Dark appearances and recovery tools.</p>
+<p align="center"><strong>Miku energy. Arch discipline.</strong></p>
+
+<p align="center">A calm Hyprland desktop with a full Linux workstation one gesture away.</p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/-ARCH%20LINUX-1793D1?style=for-the-badge&logo=archlinux&logoColor=white" alt="Arch Linux">
@@ -19,6 +21,10 @@
 <a href="#install">Install</a> ·
 <a href="docs/ARCHITECTURE.md">Architecture</a>
 </p>
+
+<p align="center"><em>Quiet by default. Powerful on demand.</em></p>
+
+<p align="center">Miku Desktop is an opinionated configuration for a real Arch workstation.<br>It is not an ISO or a universal installer.</p>
 
 > **Status: untested adaptation.** The files have only been checked for syntax.
 > The test scripts have not been run, and nobody has logged into this desktop yet.
