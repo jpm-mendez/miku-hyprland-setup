@@ -22,7 +22,7 @@
 > **Status: untested adaptation.** The files have only been checked for syntax.
 > The test scripts have not been run, and nobody has logged into this desktop yet.
 
-## Desktop demonstrations
+## Desktop Appearance
 
 ### Light theme
 
