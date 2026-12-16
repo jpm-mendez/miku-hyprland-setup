@@ -2,9 +2,9 @@
 
 Miku keeps recovery local and scoped. Do not reset the repository to repair one runtime owner.
 
-## Use the Plasma fallback
+## Use a fallback session or a TTY
 
-If Hyprland cannot start, log into the unchanged Plasma session, open a terminal and use a clean Miku checkout:
+If Hyprland cannot start, log into another desktop session (GNOME or Plasma), or press `Ctrl+Alt+F3` for a TTY and log in there. Open a terminal in a clean Miku checkout and run:
 
 ```bash
 ./install.sh --dry-run

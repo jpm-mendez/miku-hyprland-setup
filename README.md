@@ -112,7 +112,7 @@ The character pictures are fan art by other people, not covered by this repo's M
 
 ## Install
 
-You need Arch Linux with Hyprland. Read [docs/INSTALL.md](docs/INSTALL.md) and
+You need Arch Linux with Hyprland 0.56 or newer. The step-by-step guide in [docs/INSTALL.md](docs/INSTALL.md) has a check after every step. Read it and
 [docs/HARDWARE_PROFILE.md](docs/HARDWARE_PROFILE.md) first: the packages assume the original
 author's NVIDIA graphics.
 
