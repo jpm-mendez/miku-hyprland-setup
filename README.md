@@ -7,7 +7,7 @@ sidebar, dashboard, rain lock screen, Light/Miku/Dark appearances and recovery t
 
 ## Desktop demonstrations
 
-Choose a theme to preview. Each theme has a full-width desktop capture you can select to open its video in GitHub's player, followed by screenshots of the dashboard, media controls, performance panel, terminal and weather widget.
+Choose a theme to preview. Each theme has a full-width playable video, followed by screenshots of the dashboard, media controls, performance panel, terminal and weather widget.
 
 **Themes:** [Miku](#miku-theme) · [Light](#light-theme) · [Dark](#dark-theme)
 
@@ -15,9 +15,7 @@ Choose a theme to preview. Each theme has a full-width desktop capture you can s
 
 The signature teal look, with pink highlights across the desktop and shell.
 
-<a href="assets/demo/miku/demo.mp4"><img src="assets/demo/miku/main-screen.png" alt="Miku theme desktop — select to play the full-size video demo" width="100%"></a>
-
-[▶ Open the full-size Miku video demo](assets/demo/miku/demo.mp4)
+<video controls width="100%" poster="assets/demo/miku/main-screen.png" src="https://github.com/user-attachments/assets/9bc8ad10-18dc-4326-bb17-7842ec71b5df"></video>
 
 | Dashboard | Media controls |
 | --- | --- |
@@ -33,9 +31,7 @@ The signature teal look, with pink highlights across the desktop and shell.
 
 A bright, airy palette with pale surfaces and icy teal accents.
 
-<a href="assets/demo/light/demo.mp4"><img src="assets/demo/light/main-screen.png" alt="Light theme desktop — select to play the full-size video demo" width="100%"></a>
-
-[▶ Open the full-size Light video demo](assets/demo/light/demo.mp4)
+<video controls width="100%" poster="assets/demo/light/main-screen.png" src="https://github.com/user-attachments/assets/e38e9447-46c0-4b6d-bc21-3679336392ca"></video>
 
 | Dashboard | Media controls |
 | --- | --- |
@@ -51,9 +47,7 @@ A bright, airy palette with pale surfaces and icy teal accents.
 
 A deep plum desktop with rose accents for a softer low-light look.
 
-<a href="assets/demo/dark/demo.mp4"><img src="assets/demo/dark/main-screen.png" alt="Dark theme desktop — select to play the full-size video demo" width="100%"></a>
-
-[▶ Open the full-size Dark video demo](assets/demo/dark/demo.mp4)
+<video controls width="100%" poster="assets/demo/dark/main-screen.png" src="https://github.com/user-attachments/assets/5e3e59d5-fcde-4756-9877-db6708623057"></video>
 
 | Dashboard | Media controls |
 | --- | --- |
