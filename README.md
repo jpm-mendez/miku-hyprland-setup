@@ -34,7 +34,8 @@ A bright, airy palette with pale surfaces and icy teal accents.
 
 The signature teal look, with pink highlights across the desktop and shell.
 
-<video controls width="100%" poster="assets/demo/miku/main-screen.png" src="https://github.com/user-attachments/assets/9bc8ad10-18dc-4326-bb17-7842ec71b5df"></video>
+<p align="center"><img src="assets/demo/miku/demo.webp" alt="Miku theme demo: the desktop, sidebar, dashboard and theme switching" width="100%"></p>
+<p align="center"><sub>Plays automatically. <a href="https://github.com/user-attachments/assets/9bc8ad10-18dc-4326-bb17-7842ec71b5df">Watch with sound</a> · <a href="assets/demo/miku/demo-1080p.mp4">Download 1080p</a></sub></p>
 
 | Dashboard | Media controls |
 | --- | --- |
