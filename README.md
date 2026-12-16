@@ -1,84 +1,101 @@
 <p align="center"><img src="assets/banner.gif" alt="Miku Desktop v1: Arch Linux, Hyprland, Light, Miku and Dark themes" width="100%"></p>
 
-# Miku Desktop
+<h1 align="center">Miku Desktop</h1>
 
-A Hatsune Miku themed Arch Linux + Hyprland desktop: teal and pink, with a custom
-sidebar, dashboard, rain lock screen, Light/Miku/Dark appearances and recovery tools.
+<p align="center">A Hatsune Miku themed Arch Linux + Hyprland desktop: teal and pink, with a custom<br>sidebar, dashboard, rain lock screen, Light/Miku/Dark appearances and recovery tools.</p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/-ARCH%20LINUX-1793D1?style=for-the-badge&logo=archlinux&logoColor=white" alt="Arch Linux">
+<img src="https://img.shields.io/badge/HYPRLAND-WAYLAND-39C5BB?style=for-the-badge&labelColor=3a3f47&logo=hyprland&logoColor=white" alt="HYPRLAND WAYLAND">
+<img src="https://img.shields.io/badge/QUICKSHELL-QML-8EDDD5?style=for-the-badge&labelColor=3a3f47" alt="QUICKSHELL QML">
+<img src="https://img.shields.io/badge/STATUS-UNTESTED%20ADAPTATION-FF6FAE?style=for-the-badge&labelColor=3a3f47" alt="STATUS UNTESTED ADAPTATION">
+<img src="https://img.shields.io/badge/MIKU%20CODE-MIT-6C9DF2?style=for-the-badge&labelColor=3a3f47" alt="MIKU CODE MIT">
+</p>
+
+<p align="center">
+<a href="#desktop-demonstrations">Showcase</a> ·
+<a href="#art">Art</a> ·
+<a href="#install">Install</a> ·
+<a href="#docs">Docs</a>
+</p>
 
 > **Status: untested adaptation.** The files have only been checked for syntax.
 > The test scripts have not been run, and nobody has logged into this desktop yet.
 
 ## Desktop demonstrations
 
-Three appearances share one layout: a top bar with ten workspaces, a clock and system tray, a floating music card, a right-hand quick-action rail, and a dashboard with Dashboard, Media, Performance and Weather tabs. Only the colours, panels and wallpaper change. Each demo plays by itself, with screenshots of every panel below it.
+<p align="center">Three appearances, one layout. Each demo plays by itself, with the panels below it.</p>
 
-**Themes:** [Light](#light-theme) · [Miku](#miku-theme) · [Dark](#dark-theme)
+<p align="center"><a href="#light-theme">Light</a> · <a href="#miku-theme">Miku</a> · <a href="#dark-theme">Dark</a></p>
 
 ### Light theme
 
-**Bright, airy and calm.** Pale frosted-glass panels float over the snow-blossom wallpaper, with icy teal on the workspace pills, progress rings and buttons. It is the easiest theme on the eyes in daylight.
+<p align="center"><em>Bright, airy and calm: frosted glass over the snow blossoms.</em></p>
 
-- **Wallpaper:** snow and cherry blossoms, with Miku peeking from behind a folding fan
-- **Panels:** translucent white glass with soft shadows
-- **Accent:** icy teal on the active workspace, rings, charts and the Play button
-- **Terminal:** light glass with teal btop graphs and the Miku fastfetch art
+<p align="center">
+<img src="https://img.shields.io/badge/WALLPAPER-SNOW%20BLOSSOM-7FA8C9?style=for-the-badge&labelColor=3a3f47" alt="WALLPAPER SNOW BLOSSOM">
+<img src="https://img.shields.io/badge/PANELS-FROSTED%20GLASS-A9C7DD?style=for-the-badge&labelColor=3a3f47" alt="PANELS FROSTED GLASS">
+<img src="https://img.shields.io/badge/ACCENT-ICY%20TEAL-5FC9C4?style=for-the-badge&labelColor=3a3f47" alt="ACCENT ICY TEAL">
+<img src="https://img.shields.io/badge/TERMINAL-LIGHT%20GLASS-8FD9D2?style=for-the-badge&labelColor=3a3f47" alt="TERMINAL LIGHT GLASS">
+</p>
 
-<p align="center"><img src="assets/demo/light/demo.webp" alt="Light theme demo: the desktop, sidebar, dashboard and widgets" width="100%"></p>
-<p align="center"><sub>Plays automatically. <a href="https://github.com/user-attachments/assets/e38e9447-46c0-4b6d-bc21-3679336392ca">Watch with sound</a> · <a href="assets/demo/light/demo-1080p.mp4">Download 1080p</a></sub></p>
+<p align="center"><img src="assets/demo/light/demo.webp" alt="Light theme demo" width="100%"></p>
 
-| **Dashboard**: calendar, weather, host card and music | **Media**: player controls and music popup |
+| Dashboard | Media controls |
 | --- | --- |
 | <img src="assets/demo/light/dashboard.png" alt="Light theme dashboard" width="100%"> | <img src="assets/demo/light/media.png" alt="Light theme media controls" width="100%"> |
-| **Performance**: CPU, memory and storage rings, load and network | **Weather**: hourly forecast with rain chance |
-| <img src="assets/demo/light/performance.png" alt="Light theme performance panel" width="100%"> | <img src="assets/demo/light/weather.png" alt="Light theme weather widget" width="100%"> |
+| Performance | Terminal |
+| <img src="assets/demo/light/performance.png" alt="Light theme performance panel" width="100%"> | <img src="assets/demo/light/terminal.png" alt="Light theme terminal" width="100%"> |
 
-| **Terminal**: btop, fastfetch with the Miku art, and the cava visualizer |
+| Weather |
 | --- |
-| <img src="assets/demo/light/terminal.png" alt="Light theme terminal" width="100%"> |
+| <img src="assets/demo/light/weather.png" alt="Light theme weather widget" width="100%"> |
 
 ### Miku theme
 
-**The signature look.** Solid mint panels with deep teal text, and hot pink saved for the things you act on: the active workspace and the Play button. The same snow-blossom wallpaper keeps the colours vivid.
+<p align="center"><em>The signature look: solid mint panels with pink where you act.</em></p>
 
-- **Wallpaper:** the same snow-blossom scene as Light, so the mint stands out
-- **Panels:** solid mint-teal cards instead of glass
-- **Accent:** pink on the active workspace marker and the Play button
-- **Terminal:** mint-tinted glass with teal graphs
+<p align="center">
+<img src="https://img.shields.io/badge/WALLPAPER-SNOW%20BLOSSOM-7FA8C9?style=for-the-badge&labelColor=3a3f47" alt="WALLPAPER SNOW BLOSSOM">
+<img src="https://img.shields.io/badge/PANELS-SOLID%20MINT-86D9C7?style=for-the-badge&labelColor=3a3f47" alt="PANELS SOLID MINT">
+<img src="https://img.shields.io/badge/ACCENT-HOT%20PINK-FF6FAE?style=for-the-badge&labelColor=3a3f47" alt="ACCENT HOT PINK">
+<img src="https://img.shields.io/badge/TERMINAL-MINT%20GLASS-39C5BB?style=for-the-badge&labelColor=3a3f47" alt="TERMINAL MINT GLASS">
+</p>
 
-<p align="center"><img src="assets/demo/miku/demo.webp" alt="Miku theme demo: the desktop, sidebar, dashboard and widgets" width="100%"></p>
-<p align="center"><sub>Plays automatically. <a href="https://github.com/user-attachments/assets/9bc8ad10-18dc-4326-bb17-7842ec71b5df">Watch with sound</a> · <a href="assets/demo/miku/demo-1080p.mp4">Download 1080p</a></sub></p>
+<p align="center"><img src="assets/demo/miku/demo.webp" alt="Miku theme demo" width="100%"></p>
 
-| **Dashboard**: calendar, weather, host card and music | **Media**: player controls and music popup |
+| Dashboard | Media controls |
 | --- | --- |
 | <img src="assets/demo/miku/dashboard.png" alt="Miku theme dashboard" width="100%"> | <img src="assets/demo/miku/media.png" alt="Miku theme media controls" width="100%"> |
-| **Performance**: CPU, memory and storage rings, load and network | **Weather**: hourly forecast with rain chance |
-| <img src="assets/demo/miku/performance.png" alt="Miku theme performance panel" width="100%"> | <img src="assets/demo/miku/weather.png" alt="Miku theme weather widget" width="100%"> |
+| Performance | Terminal |
+| <img src="assets/demo/miku/performance.png" alt="Miku theme performance panel" width="100%"> | <img src="assets/demo/miku/terminal.png" alt="Miku theme terminal" width="100%"> |
 
-| **Terminal**: btop, fastfetch with the Miku art, and the cava visualizer |
+| Weather |
 | --- |
-| <img src="assets/demo/miku/terminal.png" alt="Miku theme terminal" width="100%"> |
+| <img src="assets/demo/miku/weather.png" alt="Miku theme weather widget" width="100%"> |
 
 ### Dark theme
 
-**Soft, warm and easy at night.** Deep plum panels with rose accents for low-light use. The wallpaper changes to a glowing lantern among pink blossoms, and the terminal graphs turn rose-white.
+<p align="center"><em>Soft, warm and easy at night: deep plum with rose accents.</em></p>
 
-- **Wallpaper:** a glowing lantern and cherry blossoms in pink and lavender
-- **Panels:** near-black plum cards with rose highlights
-- **Accent:** rose on the active workspace, rings and the Play button
-- **Terminal:** dark glass with rose-white cava bars
+<p align="center">
+<img src="https://img.shields.io/badge/WALLPAPER-LANTERN%20BLOSSOM-B48AB8?style=for-the-badge&labelColor=3a3f47" alt="WALLPAPER LANTERN BLOSSOM">
+<img src="https://img.shields.io/badge/PANELS-DEEP%20PLUM-5B3A55?style=for-the-badge&labelColor=3a3f47" alt="PANELS DEEP PLUM">
+<img src="https://img.shields.io/badge/ACCENT-ROSE-E58AA8?style=for-the-badge&labelColor=3a3f47" alt="ACCENT ROSE">
+<img src="https://img.shields.io/badge/TERMINAL-DARK%20GLASS-C9A0B5?style=for-the-badge&labelColor=3a3f47" alt="TERMINAL DARK GLASS">
+</p>
 
-<p align="center"><img src="assets/demo/dark/demo.webp" alt="Dark theme demo: the desktop, sidebar, dashboard and widgets" width="100%"></p>
-<p align="center"><sub>Plays automatically. <a href="https://github.com/user-attachments/assets/5e3e59d5-fcde-4756-9877-db6708623057">Watch with sound</a> · <a href="assets/demo/dark/demo-1080p.mp4">Download 1080p</a></sub></p>
+<p align="center"><img src="assets/demo/dark/demo.webp" alt="Dark theme demo" width="100%"></p>
 
-| **Dashboard**: calendar, weather, host card and music | **Media**: player controls and music popup |
+| Dashboard | Media controls |
 | --- | --- |
 | <img src="assets/demo/dark/dashboard.png" alt="Dark theme dashboard" width="100%"> | <img src="assets/demo/dark/media.png" alt="Dark theme media controls" width="100%"> |
-| **Performance**: CPU, memory and storage rings, load and network | **Weather**: hourly forecast with rain chance |
-| <img src="assets/demo/dark/performance.png" alt="Dark theme performance panel" width="100%"> | <img src="assets/demo/dark/weather.png" alt="Dark theme weather widget" width="100%"> |
+| Performance | Terminal |
+| <img src="assets/demo/dark/performance.png" alt="Dark theme performance panel" width="100%"> | <img src="assets/demo/dark/terminal.png" alt="Dark theme terminal" width="100%"> |
 
-| **Terminal**: btop, fastfetch with the Miku art, and the cava visualizer |
+| Weather |
 | --- |
-| <img src="assets/demo/dark/terminal.png" alt="Dark theme terminal" width="100%"> |
+| <img src="assets/demo/dark/weather.png" alt="Dark theme weather widget" width="100%"> |
 
 ## Art
 
