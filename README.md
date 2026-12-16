@@ -10,58 +10,75 @@ sidebar, dashboard, rain lock screen, Light/Miku/Dark appearances and recovery t
 
 ## Desktop demonstrations
 
-Choose a theme to preview. Each theme has a full-width playable video, followed by screenshots of the dashboard, media controls, performance panel, terminal and weather widget.
+Three appearances share one layout: a top bar with ten workspaces, a clock and system tray, a floating music card, a right-hand quick-action rail, and a dashboard with Dashboard, Media, Performance and Weather tabs. Only the colours, panels and wallpaper change. Each demo plays by itself, with screenshots of every panel below it.
 
 **Themes:** [Light](#light-theme) · [Miku](#miku-theme) · [Dark](#dark-theme)
 
 ### Light theme
 
-A bright, airy palette with pale surfaces and icy teal accents.
+**Bright, airy and calm.** Pale frosted-glass panels float over the snow-blossom wallpaper, with icy teal on the workspace pills, progress rings and buttons. It is the easiest theme on the eyes in daylight.
 
-<video controls width="100%" poster="assets/demo/light/main-screen.png" src="https://github.com/user-attachments/assets/e38e9447-46c0-4b6d-bc21-3679336392ca"></video>
+- **Wallpaper:** snow and cherry blossoms, with Miku peeking from behind a folding fan
+- **Panels:** translucent white glass with soft shadows
+- **Accent:** icy teal on the active workspace, rings, charts and the Play button
+- **Terminal:** light glass with teal btop graphs and the Miku fastfetch art
 
-| Dashboard | Media controls |
+<p align="center"><img src="assets/demo/light/demo.webp" alt="Light theme demo: the desktop, sidebar, dashboard and widgets" width="100%"></p>
+<p align="center"><sub>Plays automatically. <a href="https://github.com/user-attachments/assets/e38e9447-46c0-4b6d-bc21-3679336392ca">Watch with sound</a> · <a href="assets/demo/light/demo-1080p.mp4">Download 1080p</a></sub></p>
+
+| **Dashboard**: calendar, weather, host card and music | **Media**: player controls and music popup |
 | --- | --- |
 | <img src="assets/demo/light/dashboard.png" alt="Light theme dashboard" width="100%"> | <img src="assets/demo/light/media.png" alt="Light theme media controls" width="100%"> |
-| Performance | Terminal |
-| <img src="assets/demo/light/performance.png" alt="Light theme performance panel" width="100%"> | <img src="assets/demo/light/terminal.png" alt="Light theme terminal" width="100%"> |
+| **Performance**: CPU, memory and storage rings, load and network | **Weather**: hourly forecast with rain chance |
+| <img src="assets/demo/light/performance.png" alt="Light theme performance panel" width="100%"> | <img src="assets/demo/light/weather.png" alt="Light theme weather widget" width="100%"> |
 
-| Weather |
+| **Terminal**: btop, fastfetch with the Miku art, and the cava visualizer |
 | --- |
-| <img src="assets/demo/light/weather.png" alt="Light theme weather widget" width="100%"> |
+| <img src="assets/demo/light/terminal.png" alt="Light theme terminal" width="100%"> |
 
 ### Miku theme
 
-The signature teal look, with pink highlights across the desktop and shell.
+**The signature look.** Solid mint panels with deep teal text, and hot pink saved for the things you act on: the active workspace and the Play button. The same snow-blossom wallpaper keeps the colours vivid.
 
-<p align="center"><img src="assets/demo/miku/demo.webp" alt="Miku theme demo: the desktop, sidebar, dashboard and theme switching" width="100%"></p>
+- **Wallpaper:** the same snow-blossom scene as Light, so the mint stands out
+- **Panels:** solid mint-teal cards instead of glass
+- **Accent:** pink on the active workspace marker and the Play button
+- **Terminal:** mint-tinted glass with teal graphs
+
+<p align="center"><img src="assets/demo/miku/demo.webp" alt="Miku theme demo: the desktop, sidebar, dashboard and widgets" width="100%"></p>
 <p align="center"><sub>Plays automatically. <a href="https://github.com/user-attachments/assets/9bc8ad10-18dc-4326-bb17-7842ec71b5df">Watch with sound</a> · <a href="assets/demo/miku/demo-1080p.mp4">Download 1080p</a></sub></p>
 
-| Dashboard | Media controls |
+| **Dashboard**: calendar, weather, host card and music | **Media**: player controls and music popup |
 | --- | --- |
 | <img src="assets/demo/miku/dashboard.png" alt="Miku theme dashboard" width="100%"> | <img src="assets/demo/miku/media.png" alt="Miku theme media controls" width="100%"> |
-| Performance | Terminal |
-| <img src="assets/demo/miku/performance.png" alt="Miku theme performance panel" width="100%"> | <img src="assets/demo/miku/terminal.png" alt="Miku theme terminal" width="100%"> |
+| **Performance**: CPU, memory and storage rings, load and network | **Weather**: hourly forecast with rain chance |
+| <img src="assets/demo/miku/performance.png" alt="Miku theme performance panel" width="100%"> | <img src="assets/demo/miku/weather.png" alt="Miku theme weather widget" width="100%"> |
 
-| Weather |
+| **Terminal**: btop, fastfetch with the Miku art, and the cava visualizer |
 | --- |
-| <img src="assets/demo/miku/weather.png" alt="Miku theme weather widget" width="100%"> |
+| <img src="assets/demo/miku/terminal.png" alt="Miku theme terminal" width="100%"> |
 
 ### Dark theme
 
-A deep plum desktop with rose accents for a softer low-light look.
+**Soft, warm and easy at night.** Deep plum panels with rose accents for low-light use. The wallpaper changes to a glowing lantern among pink blossoms, and the terminal graphs turn rose-white.
 
-<video controls width="100%" poster="assets/demo/dark/main-screen.png" src="https://github.com/user-attachments/assets/5e3e59d5-fcde-4756-9877-db6708623057"></video>
+- **Wallpaper:** a glowing lantern and cherry blossoms in pink and lavender
+- **Panels:** near-black plum cards with rose highlights
+- **Accent:** rose on the active workspace, rings and the Play button
+- **Terminal:** dark glass with rose-white cava bars
 
-| Dashboard | Media controls |
+<p align="center"><img src="assets/demo/dark/demo.webp" alt="Dark theme demo: the desktop, sidebar, dashboard and widgets" width="100%"></p>
+<p align="center"><sub>Plays automatically. <a href="https://github.com/user-attachments/assets/5e3e59d5-fcde-4756-9877-db6708623057">Watch with sound</a> · <a href="assets/demo/dark/demo-1080p.mp4">Download 1080p</a></sub></p>
+
+| **Dashboard**: calendar, weather, host card and music | **Media**: player controls and music popup |
 | --- | --- |
 | <img src="assets/demo/dark/dashboard.png" alt="Dark theme dashboard" width="100%"> | <img src="assets/demo/dark/media.png" alt="Dark theme media controls" width="100%"> |
-| Performance | Terminal |
-| <img src="assets/demo/dark/performance.png" alt="Dark theme performance panel" width="100%"> | <img src="assets/demo/dark/terminal.png" alt="Dark theme terminal" width="100%"> |
+| **Performance**: CPU, memory and storage rings, load and network | **Weather**: hourly forecast with rain chance |
+| <img src="assets/demo/dark/performance.png" alt="Dark theme performance panel" width="100%"> | <img src="assets/demo/dark/weather.png" alt="Dark theme weather widget" width="100%"> |
 
-| Weather |
+| **Terminal**: btop, fastfetch with the Miku art, and the cava visualizer |
 | --- |
-| <img src="assets/demo/dark/weather.png" alt="Dark theme weather widget" width="100%"> |
+| <img src="assets/demo/dark/terminal.png" alt="Dark theme terminal" width="100%"> |
 
 ## Art
 
