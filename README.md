@@ -5,27 +5,14 @@
 A Hatsune Miku themed Arch Linux + Hyprland desktop: teal and pink, with a custom
 sidebar, dashboard, rain lock screen, Light/Miku/Dark appearances and recovery tools.
 
+> **Status: untested adaptation.** The files have only been checked for syntax.
+> The test scripts have not been run, and nobody has logged into this desktop yet.
+
 ## Desktop demonstrations
 
 Choose a theme to preview. Each theme has a full-width playable video, followed by screenshots of the dashboard, media controls, performance panel, terminal and weather widget.
 
-**Themes:** [Miku](#miku-theme) · [Light](#light-theme) · [Dark](#dark-theme)
-
-### Miku theme
-
-The signature teal look, with pink highlights across the desktop and shell.
-
-<video controls width="100%" poster="assets/demo/miku/main-screen.png" src="https://github.com/user-attachments/assets/9bc8ad10-18dc-4326-bb17-7842ec71b5df"></video>
-
-| Dashboard | Media controls |
-| --- | --- |
-| <img src="assets/demo/miku/dashboard.png" alt="Miku theme dashboard" width="100%"> | <img src="assets/demo/miku/media.png" alt="Miku theme media controls" width="100%"> |
-| Performance | Terminal |
-| <img src="assets/demo/miku/performance.png" alt="Miku theme performance panel" width="100%"> | <img src="assets/demo/miku/terminal.png" alt="Miku theme terminal" width="100%"> |
-
-| Weather |
-| --- |
-| <img src="assets/demo/miku/weather.png" alt="Miku theme weather widget" width="100%"> |
+**Themes:** [Light](#light-theme) · [Miku](#miku-theme) · [Dark](#dark-theme)
 
 ### Light theme
 
@@ -43,6 +30,22 @@ A bright, airy palette with pale surfaces and icy teal accents.
 | --- |
 | <img src="assets/demo/light/weather.png" alt="Light theme weather widget" width="100%"> |
 
+### Miku theme
+
+The signature teal look, with pink highlights across the desktop and shell.
+
+<video controls width="100%" poster="assets/demo/miku/main-screen.png" src="https://github.com/user-attachments/assets/9bc8ad10-18dc-4326-bb17-7842ec71b5df"></video>
+
+| Dashboard | Media controls |
+| --- | --- |
+| <img src="assets/demo/miku/dashboard.png" alt="Miku theme dashboard" width="100%"> | <img src="assets/demo/miku/media.png" alt="Miku theme media controls" width="100%"> |
+| Performance | Terminal |
+| <img src="assets/demo/miku/performance.png" alt="Miku theme performance panel" width="100%"> | <img src="assets/demo/miku/terminal.png" alt="Miku theme terminal" width="100%"> |
+
+| Weather |
+| --- |
+| <img src="assets/demo/miku/weather.png" alt="Miku theme weather widget" width="100%"> |
+
 ### Dark theme
 
 A deep plum desktop with rose accents for a softer low-light look.
@@ -58,9 +61,6 @@ A deep plum desktop with rose accents for a softer low-light look.
 | Weather |
 | --- |
 | <img src="assets/demo/dark/weather.png" alt="Dark theme weather widget" width="100%"> |
-
-> **Status: untested adaptation.** The files have only been checked for syntax.
-> The test scripts have not been run, and nobody has logged into this desktop yet.
 
 ## Art
 
