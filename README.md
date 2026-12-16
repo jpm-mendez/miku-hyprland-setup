@@ -6,17 +6,18 @@
 
 <p align="center">
 <img src="https://img.shields.io/badge/-ARCH%20LINUX-1793D1?style=for-the-badge&logo=archlinux&logoColor=white" alt="Arch Linux">
-<img src="https://img.shields.io/badge/HYPRLAND-WAYLAND-39C5BB?style=for-the-badge&labelColor=3a3f47&logo=hyprland&logoColor=white" alt="HYPRLAND WAYLAND">
-<img src="https://img.shields.io/badge/QUICKSHELL-QML-8EDDD5?style=for-the-badge&labelColor=3a3f47" alt="QUICKSHELL QML">
-<img src="https://img.shields.io/badge/STATUS-UNTESTED%20ADAPTATION-FF6FAE?style=for-the-badge&labelColor=3a3f47" alt="STATUS UNTESTED ADAPTATION">
-<img src="https://img.shields.io/badge/MIKU%20CODE-MIT-6C9DF2?style=for-the-badge&labelColor=3a3f47" alt="MIKU CODE MIT">
+<img src="https://img.shields.io/badge/HYPRLAND-WAYLAND-65DCF4?style=for-the-badge&logo=hyprland&logoColor=white" alt="Hyprland Wayland">
+<img src="https://img.shields.io/badge/QUICKSHELL-QML-B3C7E7?style=for-the-badge" alt="Quickshell QML">
+<img src="https://img.shields.io/badge/STATUS-RELEASE%20CANDIDATE-9EB8E6?style=for-the-badge" alt="Status: release candidate">
+<img src="https://img.shields.io/badge/MIKU%20CODE-MIT-7AA8F6?style=for-the-badge" alt="Miku code: MIT">
 </p>
 
 <p align="center">
 <a href="#desktop-demonstrations">Showcase</a> ·
-<a href="#art">Art</a> ·
+<a href="docs/CUSTOMIZATION.md">Features</a> ·
+<a href="docs/KEYBINDS.md">Controls</a> ·
 <a href="#install">Install</a> ·
-<a href="#docs">Docs</a>
+<a href="docs/ARCHITECTURE.md">Architecture</a>
 </p>
 
 > **Status: untested adaptation.** The files have only been checked for syntax.
@@ -35,15 +36,14 @@
 
 <p align="center"><img src="assets/demo/light/demo.webp" alt="Light theme demo" width="100%"></p>
 
-| Dashboard | Media controls |
-| --- | --- |
-| <img src="assets/demo/light/dashboard.png" alt="Light theme dashboard" width="100%"> | <img src="assets/demo/light/media.png" alt="Light theme media controls" width="100%"> |
-| Performance | Terminal |
-| <img src="assets/demo/light/performance.png" alt="Light theme performance panel" width="100%"> | <img src="assets/demo/light/terminal.png" alt="Light theme terminal" width="100%"> |
-
-| Weather |
-| --- |
-| <img src="assets/demo/light/weather.png" alt="Light theme weather widget" width="100%"> |
+<table width="100%">
+<tr><th width="50%">Dashboard</th><th width="50%">Media controls</th></tr>
+<tr><td><img src="assets/demo/light/dashboard.png" alt="Light theme dashboard" width="100%"></td><td><img src="assets/demo/light/media.png" alt="Light theme media controls" width="100%"></td></tr>
+<tr><th>Performance</th><th>Terminal</th></tr>
+<tr><td><img src="assets/demo/light/performance.png" alt="Light theme performance panel" width="100%"></td><td><img src="assets/demo/light/terminal.png" alt="Light theme terminal" width="100%"></td></tr>
+<tr><th>Weather</th><th></th></tr>
+<tr><td><img src="assets/demo/light/weather.png" alt="Light theme weather widget" width="100%"></td><td></td></tr>
+</table>
 
 ### Miku theme
 
@@ -56,15 +56,14 @@
 
 <p align="center"><img src="assets/demo/miku/demo.webp" alt="Miku theme demo" width="100%"></p>
 
-| Dashboard | Media controls |
-| --- | --- |
-| <img src="assets/demo/miku/dashboard.png" alt="Miku theme dashboard" width="100%"> | <img src="assets/demo/miku/media.png" alt="Miku theme media controls" width="100%"> |
-| Performance | Terminal |
-| <img src="assets/demo/miku/performance.png" alt="Miku theme performance panel" width="100%"> | <img src="assets/demo/miku/terminal.png" alt="Miku theme terminal" width="100%"> |
-
-| Weather |
-| --- |
-| <img src="assets/demo/miku/weather.png" alt="Miku theme weather widget" width="100%"> |
+<table width="100%">
+<tr><th width="50%">Dashboard</th><th width="50%">Media controls</th></tr>
+<tr><td><img src="assets/demo/miku/dashboard.png" alt="Miku theme dashboard" width="100%"></td><td><img src="assets/demo/miku/media.png" alt="Miku theme media controls" width="100%"></td></tr>
+<tr><th>Performance</th><th>Terminal</th></tr>
+<tr><td><img src="assets/demo/miku/performance.png" alt="Miku theme performance panel" width="100%"></td><td><img src="assets/demo/miku/terminal.png" alt="Miku theme terminal" width="100%"></td></tr>
+<tr><th>Weather</th><th></th></tr>
+<tr><td><img src="assets/demo/miku/weather.png" alt="Miku theme weather widget" width="100%"></td><td></td></tr>
+</table>
 
 ### Dark theme
 
@@ -77,15 +76,14 @@
 
 <p align="center"><img src="assets/demo/dark/demo.webp" alt="Dark theme demo" width="100%"></p>
 
-| Dashboard | Media controls |
-| --- | --- |
-| <img src="assets/demo/dark/dashboard.png" alt="Dark theme dashboard" width="100%"> | <img src="assets/demo/dark/media.png" alt="Dark theme media controls" width="100%"> |
-| Performance | Terminal |
-| <img src="assets/demo/dark/performance.png" alt="Dark theme performance panel" width="100%"> | <img src="assets/demo/dark/terminal.png" alt="Dark theme terminal" width="100%"> |
-
-| Weather |
-| --- |
-| <img src="assets/demo/dark/weather.png" alt="Dark theme weather widget" width="100%"> |
+<table width="100%">
+<tr><th width="50%">Dashboard</th><th width="50%">Media controls</th></tr>
+<tr><td><img src="assets/demo/dark/dashboard.png" alt="Dark theme dashboard" width="100%"></td><td><img src="assets/demo/dark/media.png" alt="Dark theme media controls" width="100%"></td></tr>
+<tr><th>Performance</th><th>Terminal</th></tr>
+<tr><td><img src="assets/demo/dark/performance.png" alt="Dark theme performance panel" width="100%"></td><td><img src="assets/demo/dark/terminal.png" alt="Dark theme terminal" width="100%"></td></tr>
+<tr><th>Weather</th><th></th></tr>
+<tr><td><img src="assets/demo/dark/weather.png" alt="Dark theme weather widget" width="100%"></td><td></td></tr>
+</table>
 
 ## Art
 
