@@ -41,8 +41,8 @@
 <tr><td><img src="assets/demo/light/dashboard.png" alt="Light theme dashboard" width="100%"></td><td><img src="assets/demo/light/media.png" alt="Light theme media controls" width="100%"></td></tr>
 <tr><th>Performance</th><th>Terminal</th></tr>
 <tr><td><img src="assets/demo/light/performance.png" alt="Light theme performance panel" width="100%"></td><td><img src="assets/demo/light/terminal.png" alt="Light theme terminal" width="100%"></td></tr>
-<tr><th>Weather</th><th></th></tr>
-<tr><td><img src="assets/demo/light/weather.png" alt="Light theme weather widget" width="100%"></td><td></td></tr>
+<tr><th>Weather</th><th>Main screen</th></tr>
+<tr><td><img src="assets/demo/light/weather.png" alt="Light theme weather widget" width="100%"></td><td><img src="assets/demo/light/main-screen.png" alt="Light theme main screen" width="100%"></td></tr>
 </table>
 
 ### Miku theme
@@ -61,8 +61,8 @@
 <tr><td><img src="assets/demo/miku/dashboard.png" alt="Miku theme dashboard" width="100%"></td><td><img src="assets/demo/miku/media.png" alt="Miku theme media controls" width="100%"></td></tr>
 <tr><th>Performance</th><th>Terminal</th></tr>
 <tr><td><img src="assets/demo/miku/performance.png" alt="Miku theme performance panel" width="100%"></td><td><img src="assets/demo/miku/terminal.png" alt="Miku theme terminal" width="100%"></td></tr>
-<tr><th>Weather</th><th></th></tr>
-<tr><td><img src="assets/demo/miku/weather.png" alt="Miku theme weather widget" width="100%"></td><td></td></tr>
+<tr><th>Weather</th><th>Main screen</th></tr>
+<tr><td><img src="assets/demo/miku/weather.png" alt="Miku theme weather widget" width="100%"></td><td><img src="assets/demo/miku/main-screen.png" alt="Miku theme main screen" width="100%"></td></tr>
 </table>
 
 ### Dark theme
@@ -81,8 +81,8 @@
 <tr><td><img src="assets/demo/dark/dashboard.png" alt="Dark theme dashboard" width="100%"></td><td><img src="assets/demo/dark/media.png" alt="Dark theme media controls" width="100%"></td></tr>
 <tr><th>Performance</th><th>Terminal</th></tr>
 <tr><td><img src="assets/demo/dark/performance.png" alt="Dark theme performance panel" width="100%"></td><td><img src="assets/demo/dark/terminal.png" alt="Dark theme terminal" width="100%"></td></tr>
-<tr><th>Weather</th><th></th></tr>
-<tr><td><img src="assets/demo/dark/weather.png" alt="Dark theme weather widget" width="100%"></td><td></td></tr>
+<tr><th>Weather</th><th>Main screen</th></tr>
+<tr><td><img src="assets/demo/dark/weather.png" alt="Dark theme weather widget" width="100%"></td><td><img src="assets/demo/dark/main-screen.png" alt="Dark theme main screen" width="100%"></td></tr>
 </table>
 
 ## Art
