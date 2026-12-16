@@ -68,7 +68,7 @@ ColumnLayout {
         }
     }
 
-    // Top 4-tab bar matching Denoax layout
+    // Top 4-tab bar
     RowLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: 40

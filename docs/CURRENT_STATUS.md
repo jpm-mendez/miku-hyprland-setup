@@ -1,6 +1,6 @@
 # Current status
 
-Untested adaptation of Denoax/konata-hyprland-dotfiles.
+Untested Miku adaptation of an MIT-licensed Hyprland setup (see THIRD_PARTY_NOTICES.md).
 
 - Checked: JSON, shell and Python syntax.
 - Not run: the test scripts in `tests/`.
