@@ -30,14 +30,12 @@
 
 ### Light theme
 
-<p align="center"><em>Bright, airy and calm: frosted glass over the snow blossoms.</em></p>
-
-<p align="center">
-<img src="https://img.shields.io/badge/WALLPAPER-SNOW%20BLOSSOM-7FA8C9?style=for-the-badge&labelColor=3a3f47" alt="WALLPAPER SNOW BLOSSOM">
-<img src="https://img.shields.io/badge/PANELS-FROSTED%20GLASS-A9C7DD?style=for-the-badge&labelColor=3a3f47" alt="PANELS FROSTED GLASS">
-<img src="https://img.shields.io/badge/ACCENT-ICY%20TEAL-5FC9C4?style=for-the-badge&labelColor=3a3f47" alt="ACCENT ICY TEAL">
-<img src="https://img.shields.io/badge/TERMINAL-LIGHT%20GLASS-8FD9D2?style=for-the-badge&labelColor=3a3f47" alt="TERMINAL LIGHT GLASS">
-</p>
+> **Bright, airy and calm.** Pale frosted-glass panels float over the snow-blossom wallpaper, with icy teal on the workspace pills, progress rings and buttons. It is the easiest theme on the eyes in daylight.
+>
+> - 🖼️ **Wallpaper:** snow and cherry blossoms, with Miku peeking from behind a folding fan
+> - 🪟 **Panels:** translucent white glass with soft shadows
+> - 🎨 **Accent:** icy teal on the active workspace, rings, charts and the Play button
+> - 💻 **Terminal:** light glass with teal btop graphs and the Miku fastfetch art
 
 <p align="center"><img src="assets/demo/light/demo.webp" alt="Light theme demo" width="100%"></p>
 
@@ -53,14 +51,12 @@
 
 ### Miku theme
 
-<p align="center"><em>The signature look: solid mint panels with pink where you act.</em></p>
-
-<p align="center">
-<img src="https://img.shields.io/badge/WALLPAPER-SNOW%20BLOSSOM-7FA8C9?style=for-the-badge&labelColor=3a3f47" alt="WALLPAPER SNOW BLOSSOM">
-<img src="https://img.shields.io/badge/PANELS-SOLID%20MINT-86D9C7?style=for-the-badge&labelColor=3a3f47" alt="PANELS SOLID MINT">
-<img src="https://img.shields.io/badge/ACCENT-HOT%20PINK-FF6FAE?style=for-the-badge&labelColor=3a3f47" alt="ACCENT HOT PINK">
-<img src="https://img.shields.io/badge/TERMINAL-MINT%20GLASS-39C5BB?style=for-the-badge&labelColor=3a3f47" alt="TERMINAL MINT GLASS">
-</p>
+> **The signature look.** Solid mint panels with deep teal text, and hot pink saved for the things you act on: the active workspace and the Play button. The same snow-blossom wallpaper keeps the colours vivid.
+>
+> - 🖼️ **Wallpaper:** the same snow-blossom scene as Light, so the mint stands out
+> - 🪟 **Panels:** solid mint-teal cards instead of glass
+> - 🎨 **Accent:** pink on the active workspace marker and the Play button
+> - 💻 **Terminal:** mint-tinted glass with teal graphs
 
 <p align="center"><img src="assets/demo/miku/demo.webp" alt="Miku theme demo" width="100%"></p>
 
@@ -76,14 +72,12 @@
 
 ### Dark theme
 
-<p align="center"><em>Soft, warm and easy at night: deep plum with rose accents.</em></p>
-
-<p align="center">
-<img src="https://img.shields.io/badge/WALLPAPER-LANTERN%20BLOSSOM-B48AB8?style=for-the-badge&labelColor=3a3f47" alt="WALLPAPER LANTERN BLOSSOM">
-<img src="https://img.shields.io/badge/PANELS-DEEP%20PLUM-5B3A55?style=for-the-badge&labelColor=3a3f47" alt="PANELS DEEP PLUM">
-<img src="https://img.shields.io/badge/ACCENT-ROSE-E58AA8?style=for-the-badge&labelColor=3a3f47" alt="ACCENT ROSE">
-<img src="https://img.shields.io/badge/TERMINAL-DARK%20GLASS-C9A0B5?style=for-the-badge&labelColor=3a3f47" alt="TERMINAL DARK GLASS">
-</p>
+> **Soft, warm and easy at night.** Deep plum panels with rose accents for low-light use. The wallpaper changes to a glowing lantern among pink blossoms, and the terminal graphs turn rose-white.
+>
+> - 🖼️ **Wallpaper:** a glowing lantern and cherry blossoms in pink and lavender
+> - 🪟 **Panels:** near-black plum cards with rose highlights
+> - 🎨 **Accent:** rose on the active workspace, rings and the Play button
+> - 💻 **Terminal:** dark glass with rose-white cava bars
 
 <p align="center"><img src="assets/demo/dark/demo.webp" alt="Dark theme demo" width="100%"></p>
 
