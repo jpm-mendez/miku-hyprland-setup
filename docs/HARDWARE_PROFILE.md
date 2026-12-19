@@ -10,11 +10,11 @@ The checked-in layout describes the workstation where Miku is built and tested.
 
 The profile uses scale 1 and positions the displays at `0x0`, `1920x0` and `3840x0`. A fallback rule places unknown outputs to the right at their preferred mode, but this does not make the complete layout portable.
 
-The original host uses an Intel CPU, NVIDIA graphics and PlasmaLogin. `packages/hardware-mani.txt` records those facts and is not an installation manifest. Choose kernel, firmware, graphics and display-manager packages for your own machine.
+The reference host uses Linux and PlasmaLogin. Choose kernel, firmware, graphics, and display-manager packages appropriate for your own machine.
 
 Before login on different hardware:
 
 1. run `hyprctl monitors` from a working desktop;
 2. run `./configure-monitors.py` with your one to three monitor names, left to right;
-3. review application and GPU packages rather than copying `packages/hardware-mani.txt`;
+3. review application and GPU packages in `packages/pacman.txt` for your own hardware;
 4. keep a second desktop/session available until the configuration has been verified.

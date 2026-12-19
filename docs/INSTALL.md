@@ -42,7 +42,7 @@ pacman -Q hyprland        # 0.56.0 or newer
 
 ## 3. Graphics driver
 
-Install the driver for your GPU. This is not covered by `packages/pacman.txt`, and `packages/hardware-mani.txt` is the author's own machine, so do not install it as it is.
+Install the driver for your GPU. GPU drivers are not covered by `packages/pacman.txt`, so pick the packages appropriate for your hardware.
 
 | GPU | Packages |
 | --- | --- |
