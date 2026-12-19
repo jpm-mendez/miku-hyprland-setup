@@ -344,8 +344,10 @@ def switch(mode, source="manual"):
 
 def reconcile_mode():
     state = durable_state()
-    if state and not status()["synchronized"]:
-        return switch(state["mode"], state["source"])
+    if state:
+        apply_theme_wallpaper(state["mode"])
+        if not status()["synchronized"]:
+            return switch(state["mode"], state["source"])
     return status()
 
 

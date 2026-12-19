@@ -292,6 +292,7 @@ hl.animation({leaf="borderangle",enabled=false})
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("bash -lc 'url=\"$(cat ~/.local/state/miku/current-video-wallpaper 2>/dev/null || printf \"file://$HOME/Downloads/miku wallpaper/light.mp4\")\"; MIKU_VIDEO_PATH=\"$url\" exec /usr/bin/quickshell -n -p ~/.config/quickshell/miku/video-wallpaper --no-color'")
     hl.exec_cmd("~/.local/bin/miku-runtime-start")
     hl.exec_cmd("~/.local/bin/miku-profile startup")
     hl.exec_cmd("~/.local/bin/miku-sidebar show")
@@ -556,3 +557,5 @@ hl.window_rule({
     match = { class = "^(foot|kitty|Miku.*|org\\.gnome\\.Nautilus|org\\.gnome\\.Settings|gnome-control-center|io\\.bassi\\.Amberol|org\\.pulseaudio\\.pavucontrol|blueman-manager|nm-connection-editor)$" },
     opacity = "0.88 0.84",
 })
+hl.bind("F9", hl.dsp.exec_cmd("obs-cmd recording start"), { description = "OBS: Start recording" })
+hl.bind("F8", hl.dsp.exec_cmd("obs-cmd recording stop"), { description = "OBS: Stop recording" })
